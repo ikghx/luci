@@ -183,8 +183,8 @@ msgid "-- Additional Field --"
 msgstr "-- 更多选项 --"
 
 #: modules/luci-base/htdocs/luci-static/resources/cbi.js:360
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4593
-#: modules/luci-base/htdocs/luci-static/resources/form.js:5243
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4612
+#: modules/luci-base/htdocs/luci-static/resources/form.js:5262
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:867
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:1112
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:2217
@@ -239,7 +239,7 @@ msgid ""
 "0.5)."
 msgstr "0 最透明 - 1 不透明（建议: 透明 0 或 半透明预设 0.5）。"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2990
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3009
 msgid "0/1"
 msgstr ""
 
@@ -817,7 +817,7 @@ msgstr ""
 "可以是路由表索引号，或在 %s 中声明的符号别名。特殊别名 local（255）、main"
 "（254）和 default（253）也可以使用"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2464
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2483
 msgid "A section named \"%s\" already exists"
 msgstr "名为“%s”的部分已存在"
 
@@ -1030,7 +1030,7 @@ msgstr "不存在"
 msgid "Absent Interface"
 msgstr "接口不存在"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:413
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:329
 msgctxt "footstrap"
 msgid "Accent"
 msgstr "强调色"
@@ -1096,6 +1096,11 @@ msgstr "接入点 %s 针对 VLAN %s 存在多个映射。"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/ppsk.js:119
 msgid "Access point %s uses interface suffix %s more than once."
 msgstr "接入点 %s 多次使用了接口后缀 %s。"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:483
+msgctxt "footstrap"
+msgid "Acrylic"
+msgstr "亚克力"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:235
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:272
@@ -1171,11 +1176,11 @@ msgstr "自适应负载均衡"
 msgid "Adaptive transmit load balancing"
 msgstr "自适应传输负载均衡"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2427
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2430
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2443
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2451
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4303
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2446
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2449
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2462
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2470
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4322
 #: modules/luci-compat/luasrc/view/cbi/nsection.htm:25
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:189
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:197
@@ -1473,10 +1478,10 @@ msgstr "聚合端口"
 msgid "Alert"
 msgstr "警报"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:107
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:106
 msgctxt "Batman-adv algorithm"
-msgid "Algorithm %h"
-msgstr "算法 %h"
+msgid "Algorithm: %h"
+msgstr "算法：%h"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:3074
 #: modules/luci-compat/luasrc/model/network.lua:1429
@@ -1670,7 +1675,7 @@ msgstr "要发送的重复地址检测探测包数量"
 msgid "Amount of seconds to wait for the modem to become ready"
 msgstr "等待调制解调器准备就绪的秒数"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:636
+#: modules/luci-base/htdocs/luci-static/resources/form.js:648
 msgid "An error occurred while saving the form:"
 msgstr "保存表单时出错："
 
@@ -1826,7 +1831,7 @@ msgstr "Argon 主题设置"
 msgid "As DHCP-Options; send unsolicited (dnsmasq only)."
 msgstr "强制发送客户端未请求的 DHCP-Options （仅限 dnsmasq）。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:493
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:400
 msgctxt "footstrap"
 msgid "As in file"
 msgstr "如文件中所示"
@@ -1923,11 +1928,11 @@ msgstr "唯一授权"
 
 #: modules/luci-base/ucode/template/sysauth.ut:17
 #: themes/luci-theme-bootstrap/htdocs/luci-static/resources/view/bootstrap/sysauth.js:11
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:96
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:69
 msgid "Authorization Required"
 msgstr "需要授权"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:335
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:312
 msgctxt "footstrap"
 msgid "Auto"
 msgstr "自动"
@@ -1940,7 +1945,7 @@ msgstr "自动（学习）"
 msgid "Auto negotiation"
 msgstr "自动协商"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:379
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:345
 msgctxt "footstrap"
 msgid "Auto-collapse"
 msgstr "自动折叠"
@@ -2096,7 +2101,7 @@ msgstr "返回对端配置"
 msgid "Back to settings"
 msgstr "返回设置"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:826
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:489
 msgctxt "footstrap"
 msgid "Background"
 msgstr "背景"
@@ -2130,7 +2135,7 @@ msgstr "带宽"
 msgid "Bandwidth"
 msgstr "带宽"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:179
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:123
 msgctxt "footstrap"
 msgid "Barely visible %s"
 msgstr "模糊不清 %s"
@@ -2165,7 +2170,8 @@ msgid "Batman-adv"
 msgstr ""
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:92
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:145
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:138
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:146
 msgid "Batman-adv Status"
 msgstr "Batman-adv 状态"
 
@@ -2271,6 +2277,11 @@ msgstr "速率"
 msgid "Bitswap"
 msgstr "比特交换"
 
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:485
+msgctxt "footstrap"
+msgid "Blur"
+msgstr "模糊"
+
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv.js:65
 msgid "Bonding Mode"
 msgstr "绑定模式"
@@ -2283,7 +2294,7 @@ msgstr "绑定策略"
 msgid "Bonding/Aggregation device"
 msgstr "绑定/聚合设备"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:436
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:529
 msgctxt "footstrap"
 msgid "Borders"
 msgstr "边界"
@@ -2372,7 +2383,7 @@ msgid "Browse…"
 msgstr "选择文件…"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:40
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/menu-footstrap-common.js:167
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:25
 msgid "Buffered"
 msgstr "已缓冲"
 
@@ -2438,7 +2449,7 @@ msgid "Cache arbitrary RR"
 msgstr "缓存 DNS 记录类型"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:43
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/menu-footstrap-common.js:167
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:25
 msgid "Cached"
 msgstr "已缓存"
 
@@ -2508,7 +2519,12 @@ msgctxt "Chain hook: ingress"
 msgid "Capture packets directly after the NIC received them"
 msgstr "在 NIC 接收到数据包后直接捕获它们"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:433
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:474
+msgctxt "footstrap"
+msgid "Card opacity"
+msgstr "卡片不透明度"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:526
 msgctxt "footstrap"
 msgid "Cards"
 msgstr "卡片"
@@ -2688,7 +2704,7 @@ msgstr "正在检查更新..."
 msgid "Checking image…"
 msgstr "正在检查固件文件…"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:466
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:386
 msgctxt "footstrap"
 msgid "Choose SVG"
 msgstr "选择 SVG"
@@ -2697,7 +2713,7 @@ msgstr "选择 SVG"
 msgid "Choose a unique name."
 msgstr "选择唯一名称。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:459
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:379
 msgctxt "footstrap"
 msgid "Choose image"
 msgstr "选择图片"
@@ -2732,7 +2748,7 @@ msgstr "Cisco UDP 封装"
 msgid "Classic sidebar"
 msgstr "经典侧边栏"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:39
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:18
 msgctxt "footstrap"
 msgid ""
 "Cleaned before upload: removed %d unsafe element(s) and %d external "
@@ -2742,11 +2758,6 @@ msgstr "上传前已清理：移除了 %d 个不安全元素和 %d 个外部引�
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1734
 msgid "Clear"
 msgstr "清除"
-
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:178
-msgctxt "footstrap"
-msgid "Clearly visible %s"
-msgstr "清晰可见 %s"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:404
 msgid ""
@@ -2794,8 +2805,8 @@ msgstr "客户端已被禁止"
 msgid "Client metadata"
 msgstr "客户端元数据"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3261
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3265
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3280
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3284
 msgid "Clone"
 msgstr "克隆"
 
@@ -2823,8 +2834,8 @@ msgid ""
 "available (slower)"
 msgstr "冷待命；只在没有其他接口可用时建立连接（较慢）"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:470
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:167
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:546
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:117
 msgid "Collapse menu"
 msgstr "折叠菜单"
 
@@ -2843,11 +2854,21 @@ msgstr "收集数据中..."
 msgid "Collisions seen"
 msgstr "发现冲突"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:477
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:823
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:310
+msgctxt "footstrap"
+msgid "Colour scheme"
+msgstr "配色方案"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:398
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:650
 msgctxt "footstrap"
 msgid "Colours"
 msgstr "颜色"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:493
+msgctxt "footstrap"
+msgid "Colours the page so you can tell routers apart."
+msgstr "为页面着色，以便您区分不同的路由器。"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:78
 msgid "Command"
@@ -2870,7 +2891,7 @@ msgstr "注释"
 msgid "Common name or numeric ID of the %s in which this route is found"
 msgstr "在其中找到此路由的 %s 的通用名称或数字 ID"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:354
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:349
 msgctxt "footstrap"
 msgid "Compact"
 msgstr "紧凑型"
@@ -3008,7 +3029,7 @@ msgstr "配置…"
 msgid "Confirm disconnect"
 msgstr "确认断开连接"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:667
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:601
 msgctxt "footstrap"
 msgid "Confirm reset"
 msgstr "确认重置"
@@ -3077,7 +3098,7 @@ msgctxt "nft ct status"
 msgid "Conntrack status"
 msgstr "连接跟踪状态"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:365
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:362
 msgctxt "footstrap"
 msgid "Content width"
 msgstr "内容宽度"
@@ -3115,12 +3136,12 @@ msgctxt "nft continue action"
 msgid "Continue to next rule"
 msgstr "继续下一规则"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:187
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:129
 msgctxt "footstrap"
 msgid "Contrast %s:1 (WCAG AA wants %s:1 here)"
 msgstr "对比度 %s:1（WCAG AA 标准要求此处为 %s:1）"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:434
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:527
 msgctxt "footstrap"
 msgid "Controls"
 msgstr "控件"
@@ -3141,7 +3162,7 @@ msgstr "控制接收 (RX) 流控"
 msgid "Controls the transmission (TX) flow control"
 msgstr "控制发送（TX）流控"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:33
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:14
 msgctxt "footstrap"
 msgid "Could not process the image."
 msgstr "无法处理该图片。"
@@ -3155,10 +3176,10 @@ msgstr ""
 "应用配置更改后，无法重新访问到设备。如果更改了 IP 地址或无线网络密码等网络相"
 "关配置，则可能需要重新连接。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:646
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:575
 msgctxt "footstrap"
-msgid "Could not save the default. Reload the page and try again."
-msgstr "无法保存默认设置。请刷新页面后重试。"
+msgid "Could not save to the router. Reload the page and try again."
+msgstr "无法保存至路由器。请刷新页面后重试。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:748
 msgid "Count"
@@ -3476,12 +3497,12 @@ msgstr ""
 msgid "Daemon"
 msgstr "守护进程"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:416
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:521
 msgctxt "footstrap"
 msgid "Danger"
 msgstr "危险"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:337
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:314
 msgctxt "footstrap"
 msgid "Dark"
 msgstr "黑暗"
@@ -3618,10 +3639,10 @@ msgstr "延迟 tun/tap 的打开及 up 脚本的执行"
 msgid "Delegate IPv6 prefixes"
 msgstr "委派 IPv6 前缀"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2519
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3274
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3278
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4286
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2538
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3293
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3297
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4305
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3548
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3963
 #: modules/luci-compat/luasrc/view/cbi/nsection.htm:11
@@ -3654,7 +3675,7 @@ msgstr "删除密钥"
 msgid "Delete request failed: %s"
 msgstr "删除请求失败：%s"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:353
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:348
 msgctxt "footstrap"
 msgid "Density"
 msgstr "密度"
@@ -3760,7 +3781,7 @@ msgstr ""
 msgid "Device"
 msgstr "设备"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:98
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:97
 msgctxt "Batman-adv device heading"
 msgid "Device \"%h\""
 msgstr "设备“%h”"
@@ -3839,7 +3860,7 @@ msgstr ""
 msgid "Diffie-Hellman parameters"
 msgstr "Diffie-Hellman 密钥交换参数"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:474
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:408
 msgctxt "footstrap"
 msgid "Dim"
 msgstr "模糊"
@@ -4032,10 +4053,10 @@ msgstr "尝试断开连接失败。"
 msgid "Disk space"
 msgstr "磁盘空间"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:639
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3620
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3902
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3916
+#: modules/luci-base/htdocs/luci-static/resources/form.js:651
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3639
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3921
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3935
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:4685
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5660
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2281
@@ -4271,7 +4292,7 @@ msgid ""
 "WireGuard interface."
 msgstr "将有效 <em>*.conf</em> 文件拖动或粘贴到下方以配置本地 WireGuard 接口。"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3206
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3225
 msgid "Drag to reorder"
 msgstr "拖动以重排"
 
@@ -4468,18 +4489,13 @@ msgstr ""
 "每个软件仓库的公钥（来自官方或第三方仓库）使其签名的软件包能够被包管理器安"
 "装。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:181
-msgctxt "footstrap"
-msgid "Easy to read %s"
-msgstr "%s 易于阅读"
-
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:487
 msgid "Echo parameters to log"
 msgstr "将参数记录到日志"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3239
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3242
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4120
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3258
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3261
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4139
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:154
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:160
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:566
@@ -5158,7 +5174,7 @@ msgstr "TLS 验证失败后退出"
 msgid "Expand hosts"
 msgstr "扩展 HOSTS 文件"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:470
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:546
 msgid "Expand menu"
 msgstr "展开菜单"
 
@@ -5188,7 +5204,7 @@ msgstr "预期的是一个有效的 MAC 地址，可以包括通配符"
 msgid "Expecting two priority values separated by a colon"
 msgstr "请输入用冒号分隔的两个优先级"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2459
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2478
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:215
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:149
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:155
@@ -5416,8 +5432,8 @@ msgstr "正在从 URL 获取密钥…"
 msgid "File"
 msgstr "文件"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:498
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:576
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:405
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:506
 msgctxt "footstrap"
 msgid "File"
 msgstr "文件"
@@ -5469,8 +5485,8 @@ msgstr "文件将被上传至<code>%s</code>。"
 msgid "Filesystem"
 msgstr "文件系统"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2977
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2990
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2996
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3009
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:927
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:200
 msgid "Filter"
@@ -5585,6 +5601,11 @@ msgstr "备份与更新"
 msgid "Flashing…"
 msgstr "正在刷入新固件…"
 
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:481
+msgctxt "footstrap"
+msgid "Flat"
+msgstr "平面"
+
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:860
 msgid "Follow"
 msgstr "跟随活动接口"
@@ -5602,7 +5623,12 @@ msgstr "跟随系统"
 msgid "Footstrap"
 msgstr ""
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:815
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:186
+msgctxt "footstrap"
+msgid "Footstrap needs OpenWrt 24.10.3 or newer."
+msgstr "Footstrap 需要 OpenWrt 24.10.3 或更新版本。"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:629
 msgctxt "footstrap"
 msgid ""
 "Footstrap theme settings apply at once and are stored permanently in this "
@@ -5772,6 +5798,11 @@ msgstr "用于嵌入客户端密钥的自由格式元数据"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:164
 msgid "From"
 msgstr "来自"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:482
+msgctxt "footstrap"
+msgid "Frosted"
+msgstr "磨砂"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/netdev.js:32
 msgid "Full Duplex"
@@ -5966,26 +5997,26 @@ msgid "Global network options"
 msgstr "全局网络选项"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:74
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:24
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:205
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:95
 msgid "Go to firmware upgrade..."
 msgstr "转到固件升级…"
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:73
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:64
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:15
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:196
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:85
 msgid "Go to password configuration..."
 msgstr "转到密码配置…"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2952
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4539
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2971
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4558
 #: modules/luci-compat/luasrc/view/cbi/full_valueheader.htm:4
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:58
 msgid "Go to relevant configuration page"
 msgstr "进入相关配置页面"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:414
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:519
 msgctxt "footstrap"
 msgid "Good"
 msgstr "良好"
@@ -6190,12 +6221,12 @@ msgstr "移交"
 msgid "Hang Up"
 msgstr "挂起"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:183
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:125
 msgctxt "footstrap"
 msgid "Hard to read %s — large text only"
 msgstr "%s 难以阅读 — 仅显示大号文字"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:112
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:111
 msgid "Hardware Interfaces"
 msgstr "硬件接口"
 
@@ -7218,7 +7249,7 @@ msgstr "ICCID"
 msgid "Interface"
 msgstr "接口"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:822
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:334
 msgctxt "footstrap"
 msgid "Interface"
 msgstr "界面"
@@ -7438,7 +7469,7 @@ msgstr "无效的服务器 URL"
 #: modules/luci-base/ucode/template/sysauth.ut:12
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:13
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/sysauth.ut:32
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:78
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:53
 msgid "Invalid username and/or password! Please try again."
 msgstr "无效的用户名或密码！请重试。"
 
@@ -7484,7 +7515,7 @@ msgstr ""
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:80
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:81
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:30
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:211
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:102
 msgid "JavaScript required!"
 msgstr "需要 JavaScript！"
@@ -7521,7 +7552,7 @@ msgstr "保持连接"
 msgid "Keep local IP address on restart"
 msgstr "服务重启时保持本地 IP 地址"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:378
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:344
 msgctxt "footstrap"
 msgid "Keep open"
 msgstr "保持开启"
@@ -7685,7 +7716,7 @@ msgstr "语言"
 msgid "Language and Style"
 msgstr "语言和界面"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:356
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:351
 msgctxt "footstrap"
 msgid "Large"
 msgstr "大"
@@ -7715,7 +7746,7 @@ msgstr "最后成员间隔"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:31
 msgid "Last seen"
-msgstr "最后一次见到"
+msgstr "最后一次连接时间"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:143
 msgid "Latency"
@@ -7747,8 +7778,8 @@ msgstr "二层及三层"
 msgid "Layer 3+4"
 msgstr "三层及四层"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:329
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:741
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:335
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:622
 msgctxt "footstrap"
 msgid "Layout"
 msgstr "布局"
@@ -7828,7 +7859,7 @@ msgstr "检测到旧版规则"
 msgid "Legend:"
 msgstr "图例："
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:336
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:313
 msgctxt "footstrap"
 msgid "Light"
 msgstr "明亮"
@@ -8024,7 +8055,7 @@ msgstr "平均负载是 Linux 用于跟踪系统资源使用情况的一项指�
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1513
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2504
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:147
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:140
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:182
 msgid "Loading data…"
 msgstr "加载数据中…"
@@ -8212,7 +8243,7 @@ msgstr "日志记录设施"
 #: modules/luci-base/ucode/template/sysauth.ut:38
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:55
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/sysauth.ut:36
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:162
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:129
 msgid "Log in"
 msgstr "登录"
 
@@ -8230,8 +8261,8 @@ msgid "Log level of the <code>odhcpd</code> daemon."
 msgstr "<code>odhcpd</code> 进程的日志级别。"
 
 #: modules/luci-base/root/usr/share/luci/menu.d/luci-base.json:90
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/logout.ut:8
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/logout.ut:15
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:151
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:158
 msgid "Log out"
 msgstr "退出"
 
@@ -8301,7 +8332,7 @@ msgid "Lowest leased address as offset from the network address."
 msgstr "网络地址的起始分配基址。"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/footer.ut:12
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/footer.ut:25
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/footer.ut:24
 msgid "Lua compatibility mode active"
 msgstr "Lua 兼容模式激活"
 
@@ -8547,6 +8578,11 @@ msgstr "匹配到的流量会根据此路由表重定向到某个接口。"
 msgid "Matching option syntax: %s."
 msgstr "匹配选项语法：%s。"
 
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:480
+msgctxt "footstrap"
+msgid "Material"
+msgstr "素材"
+
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1054
 msgid "Max <abbr title=\"Router Advertisement\">RA</abbr> interval"
 msgstr "最长 <abbr title=\"Router Advertisement（路由器通告）\">RA</abbr> 间隔"
@@ -8705,7 +8741,7 @@ msgid "Medium security"
 msgstr "中等安全性"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:24
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:16
 msgid "Memory"
 msgstr "内存"
 
@@ -8717,10 +8753,15 @@ msgstr "内存使用率"
 msgid "Memory usage (virtual size)"
 msgstr "内存虚拟大小"
 
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:164
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:175
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:99
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:125
 msgid "Menu"
 msgstr "菜单"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:478
+msgctxt "footstrap"
+msgid "Menu opacity"
+msgstr "菜单不透明度"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:164
 msgid "Mesh ID"
@@ -8851,6 +8892,11 @@ msgstr "移动域标识符"
 msgid "Mode"
 msgstr "模式"
 
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:311
+msgctxt "footstrap"
+msgid "Mode"
+msgstr "模式"
+
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js:88
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:83
 msgid "Model"
@@ -8919,7 +8965,7 @@ msgstr "监控链路恢复延迟"
 msgid "More Characters"
 msgstr "过短"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2872
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2891
 msgid "More…"
 msgstr "更多…"
 
@@ -9031,7 +9077,7 @@ msgstr "我的对等节点"
 
 #: modules/luci-base/root/usr/share/luci/menu.d/luci-base.json:36
 msgid "NAS"
-msgstr ""
+msgstr "网络存储"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1917
 msgid "NAS identifier"
@@ -9094,7 +9140,7 @@ msgstr "候选 NTP 服务器"
 msgid "NUD"
 msgstr ""
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2930
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2949
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5253
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:27
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1557
@@ -9165,7 +9211,7 @@ msgstr "负 TTL"
 msgid "Neighbor"
 msgstr "邻居"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:114
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:113
 msgid "Neighbors"
 msgstr "邻居"
 
@@ -9335,13 +9381,13 @@ msgstr "前进 »"
 msgid "Nftables table name"
 msgstr "Nftables 表名"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:5179
+#: modules/luci-base/htdocs/luci-static/resources/form.js:5198
 msgid "No"
 msgstr "否"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:121
-msgid "No Batman-adv interfaces configured."
-msgstr "未配置 Batman-adv 接口。"
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:120
+msgid "No Batman-adv interfaces configured or active."
+msgstr "未配置或未激活任何 Batman-adv 接口。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:737
 msgid "No DHCP Server configured for this interface"
@@ -9382,7 +9428,7 @@ msgid "No allowed mode configuration found."
 msgstr "未找到允许的模式配置。"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:72
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:22
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:203
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:93
 msgid ""
 "No changes to settings will be stored and are lost after rebooting. This "
@@ -9454,6 +9500,7 @@ msgid ""
 "use."
 msgstr "无可用数据链路索引：所有 8 条链路（PTM 和 ATM 合计）均已占用。"
 
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:68
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:71
 msgid "No hardifs associated"
 msgstr "没有关联的硬性规定"
@@ -9486,6 +9533,7 @@ msgstr "无匹配的前缀委托"
 msgid "No negative cache"
 msgstr "不缓存无效信息"
 
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:37
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:40
 msgid "No neighbors connected"
 msgstr "没有邻居连接"
@@ -9494,14 +9542,14 @@ msgstr "没有邻居连接"
 msgid "No nftables ruleset loaded."
 msgstr "未加载 nftables 规则集。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:270
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:219
 msgctxt "footstrap"
 msgid "No pages found"
 msgstr "未找到页面"
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:70
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:61
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:12
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:193
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:82
 msgid "No password set!"
 msgstr "未设置密码！"
@@ -9595,7 +9643,7 @@ msgstr "无"
 msgid "Normal"
 msgstr "正常"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:355
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:350
 msgctxt "footstrap"
 msgid "Normal"
 msgstr "正常"
@@ -9635,6 +9683,10 @@ msgstr "未连接"
 #: themes/luci-theme-argon/htdocs/luci-static/resources/argon/updates.js:186
 msgid "Not enough free space to install the update."
 msgstr "可用空间不足，无法安装更新。"
+
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:82
+msgid "Not overridden"
+msgstr "未被重写"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:87
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:143
@@ -9781,7 +9833,7 @@ msgstr "获取 IPv6 地址"
 msgid "Off"
 msgstr "关"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:574
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:504
 msgctxt "footstrap"
 msgid "Off"
 msgstr "关"
@@ -9972,12 +10024,12 @@ msgstr "运营商名称"
 msgid "Optimize TUN/TAP/UDP writes"
 msgstr "优化 TUN/TAP/UDP 写入"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2149
-#: modules/luci-base/htdocs/luci-static/resources/form.js:5192
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2168
+#: modules/luci-base/htdocs/luci-static/resources/form.js:5211
 msgid "Option \"%s\" contains an invalid input value."
 msgstr "选项“%s”包含无效的输入值。"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2162
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2181
 msgid "Option \"%s\" must not be empty."
 msgstr "选项“%s”不能为空。"
 
@@ -10521,13 +10573,13 @@ msgstr "超过此值的数据包可能会被分片"
 msgid "Packets per slave"
 msgstr "从属接口的数据包数"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:189
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:147
 msgctxt "footstrap"
 msgid "Pages"
 msgstr "页面"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:149
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:340
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:94
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:317
 msgctxt "footstrap"
 msgid "Palette"
 msgstr "调色板"
@@ -10581,7 +10633,7 @@ msgstr "用于加密无线网络的密钥。"
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:27
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:28
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/sysauth.ut:19
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:108
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:78
 msgid "Password"
 msgstr "密码"
 
@@ -10639,8 +10691,8 @@ msgstr "路径"
 msgid "Path to a script to run each time the lease file changes."
 msgstr "每次租约文件更改时要运行的脚本所在的路径。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:484
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:575
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:393
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:505
 msgctxt "footstrap"
 msgid "Pattern"
 msgstr "图案"
@@ -10803,18 +10855,17 @@ msgstr "数据包"
 msgid "Play background video"
 msgstr "播放背景视频"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:34
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:15
 msgctxt "footstrap"
 msgid "Please choose an SVG file."
 msgstr "请选择一个 SVG 文件。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:495
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:278
 msgctxt "footstrap"
 msgid "Please choose an image file."
 msgstr "请选择一个图像文件。"
 
 #: modules/luci-base/ucode/template/sysauth.ut:19
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:98
 msgid "Please enter your username and password."
 msgstr "请输入用户名和密码。"
 
@@ -11500,7 +11551,7 @@ msgstr "已接收组播"
 msgid "Received packets"
 msgstr "已接收数据包"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:269
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:218
 msgctxt "footstrap"
 msgid "Recently visited"
 msgstr "最近访问"
@@ -11691,8 +11742,7 @@ msgstr "远程 ping 超时"
 msgid "Remove"
 msgstr "删除"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:461
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:468
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:374
 msgctxt "footstrap"
 msgid "Remove"
 msgstr "删除"
@@ -11962,7 +12012,7 @@ msgstr "将设备的租约配置为静态租约"
 msgid "Reserved tag"
 msgstr "保留标签"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3015
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3034
 #: modules/luci-base/htdocs/luci-static/resources/luci.js:2221
 #: modules/luci-compat/luasrc/view/cbi/delegator.htm:17
 #: modules/luci-compat/luasrc/view/cbi/footer.htm:30
@@ -11974,17 +12024,16 @@ msgstr "复位"
 msgid "Reset Counters"
 msgstr "复位计数器"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3005
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3024
 msgid "Reset filters"
 msgstr "重置筛选器"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:610
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:677
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:540
 msgctxt "footstrap"
 msgid "Reset to built-in"
 msgstr "重置为内置设置"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:705
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:635
 msgctxt "footstrap"
 msgid "Reset to built-in — go back to the look the theme ships with."
 msgstr "重置为内置样式 — 恢复到主题自带的外观。"
@@ -11993,12 +12042,12 @@ msgstr "重置为内置样式 — 恢复到主题自带的外观。"
 msgid "Reset to defaults"
 msgstr "恢复到出厂设置"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:595
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:539
 msgctxt "footstrap"
 msgid "Reset to router"
 msgstr "重置为路由器模式"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:703
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:634
 msgctxt "footstrap"
 msgid "Reset to router — drop this browser's changes and follow the router."
 msgstr "重置为路由器状态 — 放弃此浏览器中的更改，并采用路由器的状态。"
@@ -12207,7 +12256,7 @@ msgstr "根目录准备"
 msgid "Round robin"
 msgstr "轮询"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:369
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:365
 msgctxt "footstrap"
 msgid "Rounding"
 msgstr "圆形"
@@ -12453,7 +12502,7 @@ msgid ""
 "Same as connection: Use the configuration options above (APN, IP Type, ...)."
 msgstr "与连接相同：使用上述配置选项（APN、IP 类型等）。"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:3921
+#: modules/luci-base/htdocs/luci-static/resources/form.js:3940
 #: modules/luci-base/htdocs/luci-static/resources/luci.js:2216
 #: modules/luci-compat/luasrc/view/cbi/error.htm:17
 #: modules/luci-compat/luasrc/view/cbi/footer.htm:26
@@ -12481,7 +12530,7 @@ msgstr "保存更改"
 msgid "Save current settings"
 msgstr "保存当前设置"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:635
+#: modules/luci-base/htdocs/luci-static/resources/form.js:647
 msgid "Save error"
 msgstr "保存出现错误"
 
@@ -12497,12 +12546,12 @@ msgstr "保存 mtdblock 内容"
 msgid "Save settings"
 msgstr "保存设置"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:593
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:538
 msgctxt "footstrap"
 msgid "Save to router"
 msgstr "保存至路由器"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:701
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:633
 msgctxt "footstrap"
 msgid ""
 "Save to router — store this look on the router. Browsers with a look of "
@@ -12510,17 +12559,12 @@ msgid ""
 msgstr ""
 "保存至路由器 — 将此外观存储在路由器上。拥有自有外观的浏览器会保留该外观。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:711
-msgctxt "footstrap"
-msgid "Saved look"
-msgstr "已保存外观"
-
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:635
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:564
 msgctxt "footstrap"
 msgid "Saved to router"
 msgstr "已保存至路由器"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:827
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:628
 msgctxt "footstrap"
 msgid "Saving"
 msgstr "保存中"
@@ -12529,7 +12573,7 @@ msgstr "保存中"
 msgid "Saving theme mode…"
 msgstr "正在保存主题模式…"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:475
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:396
 msgctxt "footstrap"
 msgid "Scale"
 msgstr "比例"
@@ -12571,8 +12615,8 @@ msgstr "滚动到底部"
 msgid "Seamless Rate Adaptation"
 msgstr "无缝速率自适应"
 
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/search.ut:12
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/search.ut:14
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:142
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:144
 msgid "Search"
 msgstr "搜索"
 
@@ -12580,13 +12624,12 @@ msgstr "搜索"
 msgid "Search domain"
 msgstr "搜索域名"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:183
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:209
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:129
 msgctxt "footstrap"
 msgid "Search pages"
 msgstr "搜索页面"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:184
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:142
 msgctxt "footstrap"
 msgid "Search pages…"
 msgstr "搜索页面…"
@@ -12948,12 +12991,12 @@ msgstr "显示原始计数器"
 msgid "Shutdown this interface"
 msgstr "关闭此接口"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:330
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:336
 msgctxt "footstrap"
 msgid "Sidebar"
 msgstr "侧边栏"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:435
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:528
 msgctxt "footstrap"
 msgid "Sidebar and bar"
 msgstr "侧边栏与工具栏"
@@ -13036,7 +13079,7 @@ msgstr ""
 "跳过不活动轮询，仅断开客户端连接。仍在范围内的空闲客户端更有可能断开连接。"
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:32
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:144
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:88
 msgid "Skip to content"
 msgstr "跳到内容"
 
@@ -13405,7 +13448,7 @@ msgstr "启动优先级"
 msgid "Start refresh"
 msgstr "开始刷新"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:270
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:219
 msgctxt "footstrap"
 msgid "Start typing to find a page"
 msgstr "开始输入以查找页面"
@@ -13502,11 +13545,11 @@ msgid "Stop refresh"
 msgstr "停止刷新"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/25_storage.js:39
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:16
 msgid "Storage"
 msgstr "存储"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:476
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:397
 msgctxt "footstrap"
 msgid "Strength"
 msgstr "浓度"
@@ -13527,7 +13570,7 @@ msgstr "强"
 msgid "Strong security"
 msgstr "强安全性"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:376
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:343
 msgctxt "footstrap"
 msgid "Submenus"
 msgstr "子菜单"
@@ -13557,7 +13600,7 @@ msgstr "不记录日志"
 msgid "Suppress logging of the routine operation for the DHCP protocol."
 msgstr "禁止记录 DHCP 协议的常规操作。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:824
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:524
 msgctxt "footstrap"
 msgid "Surfaces"
 msgstr "界面"
@@ -13575,7 +13618,7 @@ msgid "Svc Target"
 msgstr "Svc 目标"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:46
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/menu-footstrap-common.js:166
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
 msgid "Swap free"
 msgstr "空闲交换区"
 
@@ -13657,7 +13700,7 @@ msgstr "系统日志"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js:44
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:108
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:3
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:16
 msgid "System"
 msgstr "系统"
 
@@ -13681,7 +13724,7 @@ msgid "System log buffer size"
 msgstr "系统日志缓冲区大小"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:71
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:21
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:202
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:92
 msgid "System running in recovery (initramfs) mode."
 msgstr "系统在恢复（initramfs）模式下运行。"
@@ -13791,7 +13834,7 @@ msgstr "发射功率"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:240
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:260
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:277
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-select.js:715
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-select.js:440
 msgid "Table"
 msgstr "路由表"
 
@@ -13847,32 +13890,37 @@ msgstr "温度"
 msgid "Terminate"
 msgstr "关闭"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:40
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:356
+msgctxt "footstrap"
+msgid "Text size"
+msgstr "文字大小"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:19
 msgctxt "footstrap"
 msgid "That SVG had nothing left once the unsafe parts were removed."
 msgstr "那个 SVG 在移除了不安全的部分后，便所剩无几了。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:472
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:259
 msgctxt "footstrap"
 msgid "That file could not be read."
 msgstr "无法读取该文件。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:377
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:193
 msgctxt "footstrap"
 msgid "That file is not a readable image."
 msgstr "该文件不是可读的图像。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:32
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:13
 msgctxt "footstrap"
 msgid "That file is not an SVG image."
 msgstr "该文件不是 SVG 图片。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:469
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:257
 msgctxt "footstrap"
 msgid "That file is too large."
 msgstr "该文件太大。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:497
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:280
 msgctxt "footstrap"
 msgid "That image is too large."
 msgstr "这张图片太大。"
@@ -14385,7 +14433,7 @@ msgstr ""
 "健壮性值允许调整网络上预期的数据包丢失。 如果预期网络丢包率较高，可以增加健壮"
 "值。IGMP对于（Robustness-1）数据包丢失具有健壮性"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:331
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:169
 msgctxt "footstrap"
 msgid "The router refused to delete the file (ubus status %d)."
 msgstr "路由器拒绝删除该文件（ubus 状态 %d）。"
@@ -14424,6 +14472,21 @@ msgstr "提交的安全令牌无效或已过期！"
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:258
 msgid "The syslog output, pre-filtered for messages related to:"
 msgstr "系统日志输出，对于下列方面相关的消息进行预先过滤："
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:296
+msgctxt "footstrap"
+msgid ""
+"The system asks for less transparency (on Windows: Transparency effects), so "
+"the router's opacity is not used here. Set it in this browser to turn the "
+"glass on anyway."
+msgstr ""
+"系统设置要求降低透明度（在 Windows 上称为“透明效果”），因此此处未采用路由器的"
+"不透明度设置。若想强制开启“毛玻璃”效果，请在此浏览器中进行相应设置。"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:295
+msgctxt "footstrap"
+msgid "The system asks for more contrast, so surfaces stay solid."
+msgstr "系统要求增加对比度，以确保表面保持扎实的质感。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:113
 msgid ""
@@ -14513,8 +14576,7 @@ msgid ""
 "the network with its protocol information."
 msgstr "该值指定 batman-adv 向网络发送其协议信息的时间间隔（毫秒）。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:334
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:492
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:399
 msgctxt "footstrap"
 msgid "Theme"
 msgstr "主题"
@@ -14557,7 +14619,7 @@ msgstr "没有待应用的更改"
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:71
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:62
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:13
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:194
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:83
 msgid ""
 "There is no password set on this router. Please configure a root password to "
@@ -14572,15 +14634,15 @@ msgstr "它们会筛选哪些选项适用于哪些主机。"
 msgid "This IPv4 address of the relay"
 msgstr "中继的 IPv4 地址"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:629
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:559
 msgctxt "footstrap"
 msgid ""
 "This browser is not storing preferences (site data is blocked), so a change "
-"here lasts until you reload. Saving as default still works and applies to "
+"here lasts until you reload. Saving to the router still works and applies to "
 "every browser."
 msgstr ""
-"此浏览器未保存偏好设置（站点数据已被拦截），因此在此处所做的更改仅在重新加载"
-"页面前有效。保存为默认设置的功能依然有效，且适用于所有浏览器。"
+"此浏览器未保存偏好设置（站点数据已被阻止），因此在此处所做的更改仅在页面重新"
+"加载前有效。保存至路由器的操作依然有效，且适用于所有浏览器。"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:48
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:56
@@ -14707,12 +14769,13 @@ msgid ""
 "This page displays the wireless metrics for each available radio interface."
 msgstr "此页面展示无线接口的信号指标。"
 
-#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:127
+#: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:148
 msgid ""
-"This page requires either batctl-default or batctl-full to work but batctl-"
-"tiny was found."
+"This page requires a batctl version with JSON debug tables support to work, "
+"but the current version doesn't seem to support them."
 msgstr ""
-"此页面需要 batctl-default 或 batctl-full 才能正常工作，但找到了 batctl-tiny。"
+"此页面需要支持 JSON 调试表的 batctl 版本才能正常工作，但当前版本似乎并不支持"
+"该功能。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1906
 msgid "This prefix is randomly generated at first install."
@@ -14722,7 +14785,7 @@ msgstr "此前缀在首次启动时随机生成。"
 msgid "This prevents unreachable IPs in subnets not accessible to you."
 msgstr "这能避免返回无法访问的子网中的 IP 地址。"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2482
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2501
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:172
 #: modules/luci-compat/luasrc/view/cbi/tsection.htm:32
 msgid "This section contains no values yet"
@@ -14740,7 +14803,7 @@ msgstr ""
 "这指定了在协议数据包交换（LACPDUs）中主动端的 MAC 地址。该值不能为空值或组播"
 "地址。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:743
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:624
 msgctxt "footstrap"
 msgid "This theme is not translated on this router yet."
 msgstr "此路由器上尚未翻译该主题。"
@@ -14809,12 +14872,12 @@ msgstr "链接丢失时，更新拓扑的等待时间 （单位：秒）"
 msgid "Timezone"
 msgstr "时区"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:388
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:491
 msgctxt "footstrap"
-msgid "Tint (router identification)"
-msgstr "色调（路由器标识）"
+msgid "Tint"
+msgstr "色调"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:399
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:498
 msgctxt "footstrap"
 msgid "Tint strength"
 msgstr "着色浓度"
@@ -14857,12 +14920,12 @@ msgstr "切换导航"
 msgid "Tone"
 msgstr "色调"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:184
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:126
 msgctxt "footstrap"
 msgid "Too faint to read %s"
 msgstr "%s 太模糊，无法辨认。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:331
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:337
 msgctxt "footstrap"
 msgid "Top"
 msgstr "顶部"
@@ -14872,7 +14935,7 @@ msgid "Topology"
 msgstr "拓扑"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:35
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/menu-footstrap-common.js:166
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
 msgid "Total Available"
 msgstr "可用数"
 
@@ -14956,6 +15019,11 @@ msgstr "已发送数据"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:299
 msgid "Transmitted packets"
 msgstr "已发送数据包"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:473
+msgctxt "footstrap"
+msgid "Transparency"
+msgstr "透明度"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:85
 msgctxt "nft @th,off,len"
@@ -15383,7 +15451,7 @@ msgstr "上传背景"
 msgid "Upload background (available space: %1024.2mB)"
 msgstr "上传背景（可用空间：%1024.2mB）"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:31
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:12
 msgctxt "footstrap"
 msgid "Upload failed."
 msgstr "上传失败。"
@@ -15421,7 +15489,7 @@ msgstr "上传..."
 msgid "Uploading file…"
 msgstr "正在上传文件…"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:543
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:444
 msgctxt "footstrap"
 msgid "Uploading…"
 msgstr "正在上传…"
@@ -15629,6 +15697,11 @@ msgstr ""
 "一个可选字段，可为每个主机单独设定 DHCP 租约的时长，例如: 12h、3d、infinite，"
 "分别表示 12 小时、3 天、永久。"
 
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:279
+msgctxt "footstrap"
+msgid "Use the palette's"
+msgstr "使用调色板的"
+
 #: themes/luci-theme-argon/htdocs/luci-static/resources/view/argon-config.js:232
 msgid ""
 "Use the same opacity and blur in both modes, or customize the dark login "
@@ -15696,7 +15769,7 @@ msgstr "用户密钥（PEM）"
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:22
 #: themes/luci-theme-argon/ucode/template/themes/argon/login_form.ut:23
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/sysauth.ut:13
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:102
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:72
 msgid "Username"
 msgstr "用户名"
 
@@ -15956,7 +16029,7 @@ msgstr "等待设备..."
 msgid "Wallhaven"
 msgstr ""
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:572
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:503
 msgctxt "footstrap"
 msgid "Wallpaper"
 msgstr "壁纸"
@@ -15977,7 +16050,7 @@ msgstr "警告"
 msgid "Warning"
 msgstr "警告"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:415
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:520
 msgctxt "footstrap"
 msgid "Warning"
 msgstr "警告"
@@ -16200,7 +16273,7 @@ msgstr "将收到的 DNS 查询写入系统日志。"
 msgid "Write system log to file"
 msgstr "将系统日志写入文件"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:5179
+#: modules/luci-base/htdocs/luci-static/resources/form.js:5198
 msgid "Yes"
 msgstr "是"
 
@@ -16245,11 +16318,16 @@ msgstr "可以在同一个监听地址上添加多个中继转发目标。"
 
 #: themes/luci-theme-argon/ucode/template/themes/argon/header.ut:81
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:82
-#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut:31
+#: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:212
 #: themes/luci-theme-material/ucode/template/themes/material/header.ut:103
 msgid ""
 "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "必须开启浏览器的 JavaScript 支持，否则 LuCI 无法正常工作。"
+
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:282
+msgctxt "footstrap"
+msgid "Your own surface colours on the Colours tab override the palette."
+msgstr "“颜色”选项卡中您自定义的表面颜色会覆盖调色板中的设置。"
 
 #: themes/luci-theme-argon/htdocs/luci-static/resources/argon/updates.js:171
 msgid "Your theme is up to date."
@@ -16567,7 +16645,7 @@ msgid ""
 "will return the data anyway."
 msgstr "如果缓存中存在 DNS 名称，但其 TTL 已过期，dnsmasq 仍将返回数据。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:435
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:528
 msgctxt "footstrap"
 msgid "in the sidebar"
 msgstr "在侧边栏中"
@@ -16657,12 +16735,12 @@ msgstr "未连接"
 msgid "no override"
 msgstr "不覆盖"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:2459
+#: modules/luci-base/htdocs/luci-static/resources/form.js:2478
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:210
 msgid "non-empty value"
 msgstr "不能为空"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4102
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4121
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:858
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:984
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1028
@@ -16694,12 +16772,12 @@ msgstr ""
 msgid "off"
 msgstr "关"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:262
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:215
 msgctxt "footstrap"
 msgid "on a card"
 msgstr "在卡片上"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:434
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:527
 msgctxt "footstrap"
 msgid "on a control"
 msgstr "在控件上"
@@ -16708,7 +16786,7 @@ msgstr "在控件上"
 msgid "on available prefix"
 msgstr "存在可用前缀时"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-appearance.js:391
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:492
 msgctxt "footstrap"
 msgid "on the canvas"
 msgstr "在画布上"
@@ -16854,7 +16932,7 @@ msgid ""
 "kept."
 msgstr "不合格的名称不再放在 DNS 中，只保留合格的名称。"
 
-#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:393
+#: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:203
 msgctxt "footstrap"
 msgid ""
 "the uploaded file could not be removed either; it is still on the router."
@@ -16910,7 +16988,7 @@ msgstr "无限制"
 msgid "unnamed SSID"
 msgstr "未命名 SSID"
 
-#: modules/luci-base/htdocs/luci-static/resources/form.js:4593
+#: modules/luci-base/htdocs/luci-static/resources/form.js:4612
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:106
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:177
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:407

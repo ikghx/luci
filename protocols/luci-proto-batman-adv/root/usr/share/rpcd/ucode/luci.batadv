@@ -6,7 +6,9 @@
 import { cursor } from 'uci';
 import { popen, open } from 'fs';
 
-const batctl_tiny = rtrim(popen(`apk info | grep batctl 2>/dev/null`).read('all'), '\n') == 'batctl-tiny';
+function command(cmd) {
+	return trim(popen(cmd)?.read?.('all'));
+}
 
 const methods = {
 	getBatadvInstances: {
@@ -14,10 +16,6 @@ const methods = {
 			const data = {};
 			let device;
 
-			if(batctl_tiny){
-				data.batctl_tiny = batctl_tiny;
-			}
-			else{
 				data.devices = {};
 				const fh = open('/etc/bat-hosts', 'r');
 				let bat_hosts = {};
@@ -38,14 +36,18 @@ const methods = {
 				uci.foreach('network', 'interface', (s) => {
 					if (s.proto == 'batadv'){
 						device = s['.name'];
-						data.devices[device] = json(popen(`batctl ${device} mj 2>/dev/null`));
-						data.devices[device].neighbors = json(popen(`batctl ${device} nj 2>/dev/null`));
-						data.devices[device].hardifs = json(popen(`batctl ${device} hj 2>/dev/null`));
+						let out = command(`batctl ${device} mj 2>/dev/null`);
+						if (out) {
+							data.devices[device] = json(out);
+							out = command(`batctl ${device} nj 2>/dev/null`);
+							data.devices[device].neighbors = out ? json(out) : [];
+							out = command(`batctl ${device} hj 2>/dev/null`);
+							data.devices[device].hardifs = out ? json(out) : [];
+						}
 					}
 				});
 
 				uci.unload();
-			}
 
 			return data;
 		}

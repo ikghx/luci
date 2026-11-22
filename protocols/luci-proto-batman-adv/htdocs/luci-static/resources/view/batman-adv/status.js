@@ -18,7 +18,7 @@ function msToStr(milliseconds){
 		ago = _('%dms ago').format(milliseconds);
 	else if (milliseconds < 60000)
 		ago = _('%ds ago').format(milliseconds / 1000);
-	else if (milliseconds > 60000)
+	else
 		ago = _('%dm ago').format(milliseconds / 60000);
 
 	return ago;
@@ -34,7 +34,7 @@ function renderNeighborTable(instanceName, neighbors, hostnames) {
 		],
 		{
 			id: 'neighs-' + instanceName,
-			placeholder: 'No neighbors connected'
+			placeholder: _('No neighbors connected')
 		},
 		E('em', [
 			_('No neighbors connected')
@@ -45,7 +45,7 @@ function renderNeighborTable(instanceName, neighbors, hostnames) {
 		return [
 			hostnames[peer.neigh_address] ? `${peer.neigh_address} (${hostnames[peer.neigh_address]})` : peer.neigh_address,
 			[ +peer.last_seen_msecs, msToStr(peer.last_seen_msecs)],
-			[ +peer.throughput, '%.1mb/s'.format(+peer.throughput*1000) ],
+			[ +peer.throughput, '%.1mb/s'.format(+peer.throughput*1000) ], //peer throughput is reported in kbit/s
 			peer.hard_ifname,
 		];
 	}));
@@ -65,7 +65,7 @@ function renderHardifTable(instanceName, hardifs) {
 		],
 		{
 			id: 'hardifs-' + instanceName,
-			placeholder: 'No hardifs associated'
+			placeholder: _('No hardifs associated')
 		},
 		E('em', [
 			_('No hardifs associated')
@@ -79,7 +79,7 @@ function renderHardifTable(instanceName, hardifs) {
 			iface.active,
 			+iface.hop_penalty,
 			+iface.elp_interval,
-			+iface.throughput_override != 0 ? [+iface.throughput_override, '%.1mb/s'.format(iface.throughput_override*100000)] : [+iface.throughput_override, 'Not overridden'], //Value is reported in 100kbit/s
+			+iface.throughput_override != 0 ? [+iface.throughput_override, '%.1mb/s'.format(iface.throughput_override*100000)] : [+iface.throughput_override, _('Not overridden')], //hardif throughput override is reported in 100kbit/s
 		];
 	}));
 
@@ -92,46 +92,39 @@ return view.extend({
 			E('h2', [ _('Batman-adv Status') ])
 		];
 
-		if(!ifaces.batctl_tiny){
-		for (var instanceName in ifaces.devices) {
-			res.push(
-				E('h3', [ _('Device "%h"', 'Batman-adv device heading').format(instanceName) ]),
-				E('p', [
-					E('span', { 'class': 'ifacebadge' }, [
-						E('img', { 'src': L.resource('icons', 'tunnel.svg'), 'style': 'width:32px;height:32px' }),
-						'\xa0',
-						instanceName
+			for (var instanceName in ifaces.devices) {
+				res.push(
+					E('h3', [ _('Device "%h"', 'Batman-adv device heading').format(instanceName) ]),
+					E('p', [
+						E('span', { 'class': 'ifacebadge' }, [
+							E('img', { 'src': L.resource('icons', 'tunnel.svg'), 'style': 'width:32px;height:32px' }),
+							'\xa0',
+							instanceName
+						]),
+						E('span', { 'style': 'opacity:.8' }, [
+							' · ',
+							_('Algorithm: %h', 'Batman-adv algorithm').format(ifaces.devices[instanceName].algo_name),
+							' · ',
+							E('code', { 'click': '' }, [ ifaces.devices[instanceName].mesh_address ])
+						])
 					]),
-					E('span', { 'style': 'opacity:.8' }, [
-						' · ',
-						_('Algorithm %h', 'Batman-adv algorithm').format(ifaces.devices[instanceName].algo_name),
-						' · ',
-						E('code', { 'click': '' }, [ ifaces.devices[instanceName].mesh_address ])
-					])
-				]),
-				E('h5', [ _('Hardware Interfaces') ]),
-				renderHardifTable(instanceName, ifaces.devices[instanceName].hardifs),
-				E('h5', [ _('Neighbors') ]),
-				renderNeighborTable(instanceName, ifaces.devices[instanceName].neighbors, ifaces.hostnames)
-			);
-		}
+					E('h5', [ _('Hardware Interfaces') ]),
+					renderHardifTable(instanceName, ifaces.devices[instanceName].hardifs),
+					E('h5', [ _('Neighbors') ]),
+					renderNeighborTable(instanceName, ifaces.devices[instanceName].neighbors, ifaces.hostnames)
+				);
+			}
 
-		if (res.length == 1)
-			res.push(E('p', { 'class': 'center', 'style': 'margin-top:5em' }, [
-				E('em', [ _('No Batman-adv interfaces configured.') ])
-			]));
-
-		}
-		else {
-			res.push(E('h5', { 'class': 'center', 'style': 'margin-top:5em' }, [
-				E('em', [ _('This page requires either batctl-default or batctl-full to work but batctl-tiny was found.') ])
-			]));
-		}
+			if (Object.keys(ifaces.devices).length === 0)
+				res.push(E('p', { 'class': 'center', 'style': 'margin-top:5em' }, [
+					E('em', [ _('No Batman-adv interfaces configured or active.') ])
+				]));
 
 		return E([], res);
 	},
 
 	render: function() {
+		if (L.hasSystemFeature('batctl_json')) {
 		poll.add(L.bind(function () {
 			return callGetBatadvInstances().then(L.bind(function(ifaces) {
 				dom.content(
@@ -147,6 +140,15 @@ return view.extend({
 				E('em', [ _('Loading data…') ])
 			])
 		]);
+		}
+		else {
+			return E([], [
+				E('h2', [ _('Batman-adv Status') ]),
+				E('h5', { 'class': 'center', 'style': 'margin-top:5em' }, [
+					E('em', [ _('This page requires a batctl version with JSON debug tables support to work, but the current version doesn\'t seem to support them.') ])
+				])
+			]);
+}
 	},
 
 	handleReset: null,
