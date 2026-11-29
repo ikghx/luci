@@ -7,9 +7,9 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=Argon Theme
-LUCI_DEPENDS:=+luci-base +wget +jsonfilter +ucode-mod-math +flock +coreutils +coreutils-timeout
-PKG_VERSION:=3.1.4
-PKG_RELEASE:=20261113
+LUCI_DEPENDS:=+luci-base +wget-ssl +ca-bundle +jsonfilter +ucode-mod-math +flock +coreutils +coreutils-timeout
+PKG_VERSION:=3.2.0
+PKG_RELEASE:=20261124
 PKG_LICENSE:=Apache-2.0 MIT
 
 LUCI_MINIFY_CSS:=0

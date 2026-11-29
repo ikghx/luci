@@ -207,6 +207,10 @@ function render_modal_status(node, radioNet) {
 
 function format_wifirate(rate) {
 	let s = `${rate.rate / 1000}\xa0${_('Mbit/s')}, ${rate.mhz}\xa0${_('MHz')}`;
+	const generation = network.formatWifiRateGeneration(rate);
+
+	if (generation)
+		s += ', ' + generation;
 
 	if (rate?.ht || rate?.vht) s += [
 		rate?.vht && `, VHT-MCS\xa0${rate?.mcs}`,
@@ -225,11 +229,42 @@ function format_wifirate(rate) {
 	if (rate?.eht) s += [
 		`, EHT-MCS\xa0${rate?.mcs}`,
 		rate?.nss    && `, EHT-NSS\xa0${rate?.nss}`,
-		rate?.eht_gi  && `, EHT-GI\xa0${rate?.eht_gi}`,
-		rate?.eht_dcm && `, EHT-DCM\xa0${rate?.eht_dcm}`
+		rate?.eht_gi && `, EHT-GI\xa0${rate?.eht_gi}`
 	].filter(Boolean).join('');
 
 	return s;
+}
+
+async function getAssocListWithSecurity(net) {
+	const stations = await net.getAssocList();
+	const ifname = net.getIfname();
+
+	if (!stations.length || !ifname || net.getMode() !== 'ap')
+		return stations;
+
+	const clients = await L.resolveDefault(rpc.declare({
+		object: 'hostapd.%s'.format(ifname),
+		method: 'get_clients',
+		expect: { clients: {} }
+	})(), {});
+	const securityByMac = new Map();
+
+	for (const [mac, client] of Object.entries(clients)) {
+		if (!client.security)
+			continue;
+
+		securityByMac.set(mac.toLowerCase(), client.security);
+		for (const link of client.links ?? [])
+			securityByMac.set(link.address.toLowerCase(), client.security);
+	}
+
+	for (const station of stations) {
+		const info = securityByMac.get(station.mac.toLowerCase());
+		if (info)
+			station.security = info;
+	}
+
+	return stations;
 }
 
 function radio_restart(id, ev) {
@@ -755,8 +790,12 @@ return view.extend({
 					}),
 					E('span', [
 						` ${bss.network.getShortName()} `,
-						E('small', `(${bss.network.getIfname()})`)
-					])
+						E('small', `(${bss.network.getIfname()})`),
+						bss.security ? E('br') : null,
+						bss.security ? E('small', [
+							_('Client security: %s · %s').format(bss.security.akm, bss.security.pairwise_cipher)
+						]) : null
+					].filter(Boolean))
 				]),
 				bss.mac,
 				hint,
@@ -1021,6 +1060,9 @@ return view.extend({
 				o.ucisection = s.section;
 
 				if (hwtype == 'mac80211') {
+					o = ss.taboption('general', form.Flag, 'acs_exclude_dfs', _('Exclude DFS channels'), _('Automatic channel selection skips the DFS channels. These need a radar check of 1 to 10 minutes before the access point starts, and the access point has to leave the channel when a radar is detected. Where all 5 GHz channels are DFS channels, no channel is found then.'));
+					o.depends({'_freq': /,5g,auto$/});
+
 					o = ss.taboption('general', form.Flag, 'legacy_rates', _('Allow legacy 802.11b rates'), _('Legacy or badly behaving clients may require legacy 802.11b rates to interoperate. Airtime efficiency may be significantly reduced where these are used. It is recommended to not allow 802.11b rates where possible.'));
 					o.depends({'_freq': '2g', '!contains': true});
 
@@ -2670,7 +2712,7 @@ return view.extend({
 					.then(L.bind(function(hosts_radios_wifis) {
 						const tasks = [];
 
-						hosts_radios_wifis[2].forEach(hrw => tasks.push(hrw.getAssocList()) );
+						hosts_radios_wifis[2].forEach(net => tasks.push(getAssocListWithSecurity(net)));
 
 						return Promise.all(tasks).then(function(data) {
 							hosts_radios_wifis[3] = [];

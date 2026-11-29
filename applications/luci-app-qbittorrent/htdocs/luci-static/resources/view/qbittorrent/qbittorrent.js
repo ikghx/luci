@@ -332,7 +332,6 @@ return view.extend({
 			_('The supported language codes can be used to customize the setting.'));
 		o.value('en', _('English (en)'));
 		o.value('zh_CN', _('Chinese (zh_CN)'));
-		o.default = 'zh_CN';
 
 		o = s.taboption('webui', form.Value, 'Username', _('Username'), _('The login name for WebUI.'));
 		o.placeholder = 'admin';
