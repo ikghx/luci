@@ -90,6 +90,12 @@ const callNetworkInterfaceDump = rpc.declare({
 	expect: { 'interface': [] }
 });
 
+const callUfpFingerprints = rpc.declare({
+	object: 'fingerprint',
+	method: 'fingerprint',
+	expect: { '': {} }
+});
+
 const callNetworkProtoHandlers = rpc.declare({
 	object: 'network',
 	method: 'get_proto_handlers',
@@ -183,7 +189,7 @@ function getWifiSidByNetid(netid) {
 		const sections = uci.sections('wireless', 'wifi-iface');
 		let n = 0;
 		for (let s of sections) {
-			if (L.toArray(s.device)[0] != m[1])
+			if (s.device != m[1])
 				continue;
 
 			if (++n == +m[2])
@@ -211,12 +217,12 @@ function getWifiSidByIfname(ifname) {
 function getWifiNetidBySid(sid) {
 	const s = uci.get('wireless', sid);
 	if (s != null && s['.type'] == 'wifi-iface') {
-		const radioname = L.toArray(s.device)[0];
+		const radioname = s.device;
 		if (typeof(radioname) == 'string') {
 			const sections = uci.sections('wireless', 'wifi-iface');
 			let n = 0;
 			for (let sec of sections) {
-				if (L.toArray(sec.device)[0] != radioname)
+				if (sec.device != radioname)
 					continue;
 
 				n++;
@@ -224,7 +230,7 @@ function getWifiNetidBySid(sid) {
 				if (sec['.name'] != s['.name'])
 					continue;
 
-				return [ '%s.network%d'.format(radioname, n), radioname ];
+				return [ '%s.network%d'.format(s.device, n), s.device ];
 			}
 
 		}
@@ -1319,14 +1325,12 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 			const networkCount = {};
 
 			for (let wf_if of uciWifiIfaces) {
-				const radioname = L.toArray(wf_if.device)[0];
-
-				if (typeof(radioname) != 'string')
+				if (typeof(wf_if.device) != 'string')
 					continue;
 
-				networkCount[radioname] = (networkCount[radioname] || 0) + 1;
+				networkCount[wf_if.device] = (networkCount[wf_if.device] || 0) + 1;
 
-				const netid = '%s.network%d'.format(radioname, networkCount[radioname]);
+				const netid = '%s.network%d'.format(wf_if.device, networkCount[wf_if.device]);
 
 				devices[netid] = this.instantiateDevice(netid);
 			}
@@ -1807,6 +1811,39 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 		return initNetworkState().then(function() {
 			return new Hosts(_state.hosts);
 		});
+	},
+
+	/**
+	 * Fetches the device fingerprints of ufpd, if it is installed.
+	 *
+	 * @returns {Promise<null|Object<string, Object>>}
+	 * Returns an object with the fingerprint of each known host by
+	 * lowercase MAC address, with properties such as `vendor` and
+	 * `device`, or `null` if ufpd is not installed.
+	 */
+	fetchFingerprints() {
+		return L.hasSystemFeature('ufpd') ? callUfpFingerprints() : Promise.resolve(null);
+	},
+
+	/**
+	 * Formats a MAC address in uppercase, followed by its vendor if known.
+	 *
+	 * @param {string} mac
+	 * The MAC address to format.
+	 *
+	 * @param {null|Object<string, Object>} [fingerprints]
+	 * The fingerprints returned by
+	 * {@link LuCI.network#fetchFingerprints fetchFingerprints()}.
+	 *
+	 * @returns {string}
+	 * Returns the MAC address, as `MAC (vendor)` if the fingerprints
+	 * know the vendor.
+	 */
+	formatMACAddr(mac, fingerprints) {
+		const addr = String(mac ?? '').toUpperCase();
+		const vendor = fingerprints?.[addr.toLowerCase()]?.vendor;
+
+		return vendor ? '%s (%s)'.format(addr, vendor) : addr;
 	}
 });
 
@@ -2808,9 +2845,7 @@ Protocol = baseclass.extend(/** @lends LuCI.network.Protocol.prototype */ {
 		const uciWifiIfaces = uci.sections('wireless', 'wifi-iface');
 
 		for (let wf_if of uciWifiIfaces) {
-			const radioname = L.toArray(wf_if.device)[0];
-
-			if (typeof(radioname) != 'string')
+			if (typeof(wf_if.device) != 'string')
 				continue;
 
 			const networks = L.toArray(wf_if.network);
@@ -3653,7 +3688,7 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
 		return Network.prototype.getWifiNetwork(network).then(L.bind(function(networkInstance) {
 			const uciWifiIface = (networkInstance.sid ? uci.get('wireless', networkInstance.sid) : null);
 
-			if (uciWifiIface == null || uciWifiIface['.type'] != 'wifi-iface' || !L.toArray(uciWifiIface.device).includes(this.sid))
+			if (uciWifiIface == null || uciWifiIface['.type'] != 'wifi-iface' || uciWifiIface.device != this.sid)
 				return Promise.reject();
 
 			return networkInstance;
@@ -3730,7 +3765,7 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
 				sid = getWifiSidByIfname(network);
 		}
 
-		if (sid == null || !L.toArray(uci.get('wireless', sid, 'device')).includes(this.sid))
+		if (sid == null || uci.get('wireless', sid, 'device') != this.sid)
 			return Promise.resolve(false);
 
 		uci.remove('wireless', sid);
@@ -3946,7 +3981,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 	 * or `null` if it cannot be determined.
 	 */
 	getWifiDeviceName() {
-		return this.ubus('radio') || L.toArray(this.get('device'))[0];
+		return this.ubus('radio') || this.get('device');
 	},
 
 	/**
@@ -4289,6 +4324,45 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 		return Promise.all(tasks).then(function(values) {
 			return Array.prototype.concat.apply([], values);
 		});
+	},
+
+	/**
+	 * Fetch associated peers and add negotiated security when available.
+	 *
+	 * @returns {Promise<Array<LuCI.network.WifiPeerEntry>>}
+	 * Returns the associated peers, with a `security` object containing
+	 * `akm` and `pairwise_cipher` for matching AP clients.
+	 */
+	async getAssocListWithSecurity() {
+		const stations = await this.getAssocList();
+		const ifname = this.getIfname();
+
+		if (!stations.length || !ifname || this.getMode() !== 'ap')
+			return stations;
+
+		const clients = await L.resolveDefault(rpc.declare({
+			object: 'hostapd.%s'.format(ifname),
+			method: 'get_clients',
+			expect: { clients: {} }
+		})(), {});
+		const securityByMac = new Map();
+
+		for (const [mac, client] of Object.entries(clients)) {
+			if (!client.security)
+				continue;
+
+			securityByMac.set(mac.toLowerCase(), client.security);
+			for (const link of client.links ?? [])
+				securityByMac.set(link.address.toLowerCase(), client.security);
+		}
+
+		for (const station of stations) {
+			const info = securityByMac.get(station.mac.toLowerCase());
+			if (info)
+				station.security = info;
+		}
+
+		return stations;
 	},
 
 	/**

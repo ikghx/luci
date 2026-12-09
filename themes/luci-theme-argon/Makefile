@@ -8,8 +8,8 @@ include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=Argon Theme
 LUCI_DEPENDS:=+luci-base +wget-ssl +ca-bundle +jsonfilter +ucode-mod-math +flock +coreutils +coreutils-timeout
-PKG_VERSION:=3.2.0
-PKG_RELEASE:=20261124
+PKG_VERSION:=3.2.1
+PKG_RELEASE:=20261208
 PKG_LICENSE:=Apache-2.0 MIT
 
 LUCI_MINIFY_CSS:=0

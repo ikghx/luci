@@ -1,73 +1,7 @@
 'use strict';
 
-import {
-	readfile, writefile, rename, unlink,
-	lsdir, dirname, basename, error
-} from 'fs';
-
-/* Read a JSON object without treating read errors as an empty file. */
-function load_file(path) {
-	let dir = dirname(path);
-	let name = basename(path);
-	let entries = lsdir(dir);
-
-	if (entries == null) {
-		warn(sprintf('Cannot list directory %s: %s\n', dir, error()));
-		return { ok: false, exists: false, data: null };
-	}
-
-	let exists = false;
-
-	for (let entry in entries) {
-		if (entry == name) {
-			exists = true;
-			break;
-		}
-	}
-
-	if (!exists)
-		return { ok: true, exists: false, data: {} };
-
-	let content = readfile(path);
-
-	if (content == null) {
-		warn(sprintf('Cannot read %s: %s\n', path, error()));
-		return { ok: false, exists: true, data: null };
-	}
-
-	try {
-		let data = json(content);
-
-		if (type(data) != 'object') {
-			warn(sprintf('Invalid data format in %s\n', path));
-			return { ok: false, exists: true, data: null };
-		}
-
-		return { ok: true, exists: true, data: data };
-	}
-	catch (e) {
-		warn(sprintf('Invalid JSON in %s\n', path));
-		return { ok: false, exists: true, data: null };
-	}
-}
-
-/* Atomically replace a JSON file. */
-function save_file(path, data) {
-	let tmp = path + '.tmp';
-
-	if (writefile(tmp, sprintf('%J', data)) == null) {
-		warn(sprintf('Failed to write %s: %s\n', tmp, error()));
-		return false;
-	}
-
-	if (!rename(tmp, path)) {
-		warn(sprintf('Failed to rename %s: %s\n', path, error()));
-		unlink(tmp);
-		return false;
-	}
-
-	return true;
-}
+import { writefile, unlink, error } from 'fs';
+import { load_file, save_file } from 'wifihistory.json-file';
 
 /* Read the persistent clear-operation marker. */
 export function read_clear_marker(marker_path) {
@@ -100,7 +34,7 @@ export function write_clear_marker(marker_path, state, storage_path) {
 
 /* Finish an interrupted clear operation. */
 export function complete_pending_clear(marker_path, history_file,
-				       restore_marker, dir) {
+				       restore_marker, dir, configured_path) {
 	let marker = read_clear_marker(marker_path);
 
 	if (!marker.ok)
@@ -122,7 +56,9 @@ export function complete_pending_clear(marker_path, history_file,
 		data.state = 'ram-cleared';
 	}
 
-	if (!data.storage_path) {
+	/* A changed or cleared configuration abandons the old USB target.
+	 * RAM has already been cleared, so the marker can now be removed. */
+	if (!data.storage_path || configured_path != data.storage_path) {
 		if (!unlink(marker_path)) {
 			warn(sprintf('Cannot remove clear marker %s: %s\n',
 				marker_path, error()));

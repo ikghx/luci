@@ -1153,11 +1153,13 @@ var ocLang = window.ocLang || '';
                 }
 
                 element.addEventListener('mousedown', function(e) {
+                    if (element.scrollWidth <= element.clientWidth + 1) return;
                     isDragging = true;
                     startX = e.pageX - element.getBoundingClientRect().left;
                     startScrollLeft = element.scrollLeft;
                     element.classList.add('dragging');
                     e.preventDefault();
+                    e.stopPropagation();
                 });
 
                 element.addEventListener('mousemove', function(e) {
@@ -1178,6 +1180,7 @@ var ocLang = window.ocLang || '';
 
                 element.addEventListener('touchstart', function(e) {
                     if (!e.touches || e.touches.length !== 1) return;
+                    if (element.scrollWidth <= element.clientWidth + 1) return;
 
                     var touch = e.touches[0];
                     isDragging = true;
@@ -1185,6 +1188,7 @@ var ocLang = window.ocLang || '';
                     startX = touch.pageX - element.getBoundingClientRect().left;
                     startScrollLeft = element.scrollLeft;
                     element.classList.add('dragging');
+                    e.stopPropagation();
                 }, { passive: true });
 
                 element.addEventListener('touchmove', function(e) {
@@ -1465,6 +1469,10 @@ var ocLang = window.ocLang || '';
         },
 
         initDragScroll: function(element) {
+            // the container is reused across refreshes, so repeated calls would stack listeners and run several handlers per drag
+            if (element.dragScrollBound) return;
+            element.dragScrollBound = true;
+
             var isDragging = false;
             var startX;
             var scrollLeft;
@@ -2634,6 +2642,7 @@ var ocLang = window.ocLang || '';
                     var container = document.getElementById('usage-help-editor');
                     var isDark = isDarkBackground(document.body);
                     var exts = [CM6.lineNumbers(), CM6.EditorView.lineWrapping, CM6.themeExtension(isDark), CM6.markdown()];
+                    if (CM6.scrollbarDragFix) exts.push(CM6.scrollbarDragFix());
                     var view = new CM6.EditorView({
                         state: CM6.EditorState.create({ doc: prompt, extensions: exts })
                     });
@@ -3414,6 +3423,7 @@ var ocLang = window.ocLang || '';
         histLen: 20,
         sortKey: null,
         sortDir: 0,
+        pinHold: {},
         statsIdle: 0,
         lastSig: null,
         lastStruct: null,
@@ -3575,6 +3585,46 @@ var ocLang = window.ocLang || '';
                 if (!this.sortKey || !this.sortDir) localStorage.removeItem(AC_SORT_KEY);
                 else localStorage.setItem(AC_SORT_KEY, JSON.stringify({ key: this.sortKey, dir: this.sortDir }));
             } catch (e) { }
+        },
+
+        // pinned devices stay above the rest whichever column is sorted
+        pinRank: function(a, b) {
+            return (b.pin ? 1 : 0) - (a.pin ? 1 : 0);
+        },
+
+        // the flag lives in the router's device meta file so every browser sees the same order
+        togglePin: function(d, btn) {
+            if (!d || !d.mac) return;
+            var self = this;
+            var next = !d.pin;
+            var paint = function(on) {
+                if (!btn) return;
+                btn.classList.toggle('on', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('title', on ? '<%:Unpin%>' : '<%:Pin to top%>');
+            };
+            d.pin = next;
+            self.pinHold[d.key] = { v: next, t: Date.now() };
+            paint(next);
+            if (btn) btn.focus({ preventScroll: true });
+            // the list reorders once the glyph swap has played, otherwise the row jumps out from under the pointer
+            setTimeout(function() {
+                self.lastStruct = null;
+                self.renderList();
+                var moved = document.querySelector('#ac-list .ac-row[data-dev="' + d.key + '"] .ac-pin');
+                if (moved) moved.focus({ preventScroll: true });
+            }, 260);
+            XHR.get(this.endpoints.meta, { mac: d.mac, pin: next ? '1' : '0' }, function(x, data) {
+                if (!(x && x.status == 200 && data && data.ok)) {
+                    d.pin = !next;
+                    delete self.pinHold[d.key];
+                    self.lastStruct = null;
+                    self.renderList();
+                    self.acErrorToast(x, data);
+                    return;
+                }
+                self.refreshEnv();
+            });
         },
 
         bindBrandIcons: function() {
@@ -3862,6 +3912,13 @@ var ocLang = window.ocLang || '';
                 d.hostname = s.hostname || '';
                 d.name = s.name || '';
                 d.icon = s.icon || '';
+                d.pin = !!s.pin;
+                // a poll that started before the write can still carry the old flag
+                var hold = this.pinHold[key];
+                if (hold) {
+                    if (hold.v === d.pin || Date.now() - hold.t > 8000) delete this.pinHold[key];
+                    else d.pin = hold.v;
+                }
                 d.online = !!s.online;
                 d.dir = s.dir === 'direct' ? 'direct' : 'proxy';
                 d.listed = !!s.listed;
@@ -4165,10 +4222,12 @@ var ocLang = window.ocLang || '';
             }
             var self = this;
             if (!key || !dir) {
-                arr.sort(function(a, b) { return self.liveOrder(a, b); });
+                arr.sort(function(a, b) { return self.pinRank(a, b) || self.liveOrder(a, b); });
                 return arr;
             }
             arr.sort(function(a, b) {
+                var pin = self.pinRank(a, b);
+                if (pin) return pin;
                 if (key === 'name') {
                     return self.displayName(a).localeCompare(self.displayName(b)) * dir;
                 }
@@ -4214,7 +4273,7 @@ var ocLang = window.ocLang || '';
             var parts = [];
             for (var i = 0; i < arr.length; i++) {
                 var d = arr[i];
-                parts.push([d.key, d.name, d.hostname, d.ip, d.ip6, d.mac, d.vendor, d.autoType, d.dir, d.icon, d.online ? 1 : 0].join('~'));
+                parts.push([d.key, d.name, d.hostname, d.ip, d.ip6, d.mac, d.vendor, d.autoType, d.dir, d.icon, d.online ? 1 : 0, d.pin ? 1 : 0].join('~'));
             }
             return parts.join('|') + '#' + ((this.env && this.env.need_fix) ? 1 : 0) + '#' + this.query;
         },
@@ -4394,6 +4453,16 @@ var ocLang = window.ocLang || '';
                 avatarInner = '<span class="ac-brand-mark">' + acEscape(d.vendor.charAt(0).toUpperCase()) + '</span>';
             } else {
                 avatarInner = '<svg><use href="#' + this.deviceIcon(d) + '"/></svg>';
+            }
+            var isPinned = !!d.pin;
+            if (d.mac) {
+                out += '<button type="button" class="ac-pin' + (isPinned ? ' on' : '') + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '" title="' + (isPinned ? '<%:Unpin%>' : '<%:Pin to top%>') + '">'
+                    + '<svg class="ac-pin-a" width="13" height="13" aria-hidden="true"><use href="#oc-icon-pin"/></svg>'
+                    + '<svg class="ac-pin-b" width="13" height="13" aria-hidden="true"><use href="#oc-icon-pinned"/></svg>'
+                    + '</button>';
+            } else {
+                // ip-only rows cannot store meta on the router, keep their width aligned
+                out += '<span class="ac-pin ac-pin-empty" aria-hidden="true"></span>';
             }
             out += '<span class="ac-avatar' + (brandWordmark ? ' wordmark' : '') + '">' + avatarInner + '<span class="ac-status"></span></span>';
             out += '<div class="ac-id"><span class="ac-name" title="<%:Click to set name and icon%>"><span class="ac-name-text">' + acEscape(name) + '</span>';
@@ -4654,6 +4723,12 @@ var ocLang = window.ocLang || '';
             if (listEl) {
                 listEl.addEventListener('click', function(e) {
                     var t = e.target;
+                    var pinBtn = t.closest ? t.closest('.ac-pin') : null;
+                    if (pinBtn) {
+                        var pinRow = pinBtn.closest('.ac-row');
+                        if (pinRow) self.togglePin(self.deviceByKey(pinRow.getAttribute('data-dev')), pinBtn);
+                        return;
+                    }
                     var hit = t.closest ? t.closest('.ac-name, .ac-avatar') : null;
                     if (hit) {
                         var row = hit.closest('.ac-row');

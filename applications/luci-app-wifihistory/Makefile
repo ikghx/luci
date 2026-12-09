@@ -6,6 +6,10 @@ LUCI_DESCRIPTION:=Track and display history of WiFi associated stations
 
 PKG_LICENSE:=Apache-2.0
 
+define Package/luci-app-wifihistory/conffiles
+/etc/config/wifihistory
+endef
+
 include ../../luci.mk
 
 # call BuildPackage - OpenWrt buildroot signature

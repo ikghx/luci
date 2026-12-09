@@ -2,10 +2,11 @@
 
 'use strict';
 
-import { readfile, writefile, mkdir, rename, unlink, stat, error, lsdir, dirname, basename } from 'fs';
+import { readfile, writefile, mkdir, unlink, stat, error } from 'fs';
 import { connect } from 'ubus';
+import { load_file, save_file } from 'wifihistory.json-file';
 import {
-	RAM_DIR, HISTORY_NAME, persistent_dir, save_interval,
+	RAM_DIR, HISTORY_NAME, storage_status, persistent_dir, save_interval,
 	acquire_lock, ensure_storage_dir
 } from 'wifihistory.storage';
 import {
@@ -23,64 +24,6 @@ const RESTORE_MARKER = '/var/run/wifihistory.restored';
 const CLEAR_MARKER = '/etc/wifihistory.clear-pending';
 const STOP_MARKER = '/var/run/wifihistory.stopping';
 
-function load_file(path) {
-	let dir = dirname(path);
-	let name = basename(path);
-	let entries = lsdir(dir);
-
-	if (entries == null) {
-		warn(sprintf('Cannot list directory %s: %s\n', dir, error()));
-		return { ok: false, exists: false, data: null };
-	}
-
-	let exists = false;
-	for (let entry in entries) {
-		if (entry == name) {
-			exists = true;
-			break;
-		}
-	}
-
-	if (!exists)
-		return { ok: true, exists: false, data: {} };
-
-	let content = readfile(path);
-	if (content == null) {
-		warn(sprintf('Cannot read %s: %s\n', path, error()));
-		return { ok: false, exists: true, data: null };
-	}
-
-	try {
-		let data = json(content);
-		if (type(data) != 'object') {
-			warn(sprintf('Invalid history format in %s\n', path));
-			return { ok: false, exists: true, data: null };
-		}
-
-		return { ok: true, exists: true, data: data };
-	}
-	catch (e) {
-		warn(sprintf('Invalid JSON in %s\n', path));
-		return { ok: false, exists: true, data: null };
-	}
-}
-
-function save_file(path, data) {
-	let tmp = path + '.tmp';
-
-	if (writefile(tmp, sprintf('%J', data)) == null) {
-		warn(sprintf('Failed to write %s: %s\n', tmp, error()));
-		return false;
-	}
-
-	if (!rename(tmp, path)) {
-		warn(sprintf('Failed to rename %s: %s\n', tmp, error()));
-		unlink(tmp);
-		return false;
-	}
-
-	return true;
-}
 /* Combine two histories, the record with the newest last_seen wins */
 function merge_history(base, update) {
 	let out = {};
@@ -140,6 +83,7 @@ function sync_storage() {
 		return false;
 
 	if (marker.pending) {
+		let configured_path = storage_status().path;
 		let dir = persistent_dir();
 
 		/* Only prepare the storage directory that was recorded
@@ -148,7 +92,8 @@ function sync_storage() {
 		    !ensure_storage_dir())
 			dir = null;
 
-		return complete_pending_clear(CLEAR_MARKER, HISTORY_FILE, RESTORE_MARKER, dir);
+		return complete_pending_clear(CLEAR_MARKER, HISTORY_FILE,
+			RESTORE_MARKER, dir, configured_path);
 	}
 
 	if (!ensure_storage_dir()) {

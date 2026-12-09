@@ -235,38 +235,6 @@ function format_wifirate(rate) {
 	return s;
 }
 
-async function getAssocListWithSecurity(net) {
-	const stations = await net.getAssocList();
-	const ifname = net.getIfname();
-
-	if (!stations.length || !ifname || net.getMode() !== 'ap')
-		return stations;
-
-	const clients = await L.resolveDefault(rpc.declare({
-		object: 'hostapd.%s'.format(ifname),
-		method: 'get_clients',
-		expect: { clients: {} }
-	})(), {});
-	const securityByMac = new Map();
-
-	for (const [mac, client] of Object.entries(clients)) {
-		if (!client.security)
-			continue;
-
-		securityByMac.set(mac.toLowerCase(), client.security);
-		for (const link of client.links ?? [])
-			securityByMac.set(link.address.toLowerCase(), client.security);
-	}
-
-	for (const station of stations) {
-		const info = securityByMac.get(station.mac.toLowerCase());
-		if (info)
-			station.security = info;
-	}
-
-	return stations;
-}
-
 function radio_restart(id, ev) {
 	const row = document.querySelector('.cbi-section-table-row[data-sid="%s"]'.format(id));
 	const dsc = row.querySelector('[data-name="_stat"] > div');
@@ -281,26 +249,27 @@ function radio_restart(id, ev) {
 }
 
 function network_updown(id, map, ev) {
-	const radios = L.toArray(uci.get('wireless', id, 'device'));
+	const radio = uci.get('wireless', id, 'device');
 	const disabled = (uci.get('wireless', id, 'disabled') == '1') ||
-	               radios.some(radio => uci.get('wireless', radio, 'disabled') == '1');
+	               (uci.get('wireless', radio, 'disabled') == '1');
 
 	if (disabled) {
 		uci.unset('wireless', id, 'disabled');
-		radios.forEach(radio => uci.unset('wireless', radio, 'disabled'));
+		uci.unset('wireless', radio, 'disabled');
 	}
 	else {
 		uci.set('wireless', id, 'disabled', '1');
 
+		let all_networks_disabled = true;
 		const wifi_ifaces = uci.sections('wireless', 'wifi-iface');
 
-		radios.forEach(radio => {
-			const all_networks_disabled = !wifi_ifaces.some(wifi_iface =>
-				L.toArray(wifi_iface.device).includes(radio) && wifi_iface.disabled != '1');
-
-			if (all_networks_disabled)
-				uci.set('wireless', radio, 'disabled', '1');
+		wifi_ifaces.forEach(wifi_iface => {
+			if (wifi_iface.device == radio && wifi_iface.disabled != '1')
+				all_networks_disabled = false;
 		});
+
+		if (all_networks_disabled)
+			uci.set('wireless', radio, 'disabled', '1');
 	}
 
 	return map.save().then(function() {
@@ -339,7 +308,7 @@ function add_dependency_permutations(o, deps) {
 // encryption mode (sae-compat -> on, sae/sae-mixed -> off); otherwise force off.
 // Both paths go through the base method so the checkbox is updated reactively.
 function eht_compat_default(section_id) {
-	const dev = L.toArray(uci.get('wireless', section_id, 'device'))[0];
+	const dev = uci.get('wireless', section_id, 'device');
 	let htmode = dev ? uci.get('wireless', dev, 'htmode') : null;
 
 	const freq = dev ? this.map.lookupOption('_freq', dev) : null;
@@ -793,7 +762,7 @@ return view.extend({
 						E('small', `(${bss.network.getIfname()})`),
 						bss.security ? E('br') : null,
 						bss.security ? E('small', [
-							_('Client security: %s · %s').format(bss.security.akm, bss.security.pairwise_cipher)
+							`${bss.security.akm} · ${bss.security.pairwise_cipher}`
 						]) : null
 					].filter(Boolean))
 				]),
@@ -1448,7 +1417,7 @@ return view.extend({
 					}
 
 					// WPA3-Personal Compatibility Mode uses RSN overriding, which is an AP-only feature
-					if (has_ap_sae)
+					if (has_ap_sae && !is_6ghz)
 						crypto_modes.push(['sae-compat', 'WPA2-PSK/WPA3-SAE Compatibility Mode', 30]);
 
 					if (!is_6ghz && (has_ap_wep || has_sta_wep)) {
@@ -2451,13 +2420,13 @@ return view.extend({
 
 				if (replopt.formvalue('_new_') == '1') {
 					for (let ws of wifi_sections)
-						if (L.toArray(ws.device).includes(radioDev.getName()))
+						if (ws.device == radioDev.getName())
 							uci.remove('wireless', ws['.name']);
 				}
 
 				if (uci.get('wireless', radioDev.getName(), 'disabled') == '1') {
 					for (let ws of wifi_sections)
-						if (L.toArray(ws.device).includes(radioDev.getName()))
+						if (ws.device == radioDev.getName())
 							uci.set('wireless', ws['.name'], 'disabled', '1');
 
 					uci.unset('wireless', radioDev.getName(), 'disabled');
@@ -2712,7 +2681,7 @@ return view.extend({
 					.then(L.bind(function(hosts_radios_wifis) {
 						const tasks = [];
 
-						hosts_radios_wifis[2].forEach(net => tasks.push(getAssocListWithSecurity(net)));
+						hosts_radios_wifis[2].forEach(net => tasks.push(net.getAssocListWithSecurity()));
 
 						return Promise.all(tasks).then(function(data) {
 							hosts_radios_wifis[3] = [];

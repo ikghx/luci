@@ -33,13 +33,13 @@ msgstr ""
 "ஐத் தவிர DSCP வகைப்பாடுகளை பொருத்த? எல்பர் ?, எல்பர்%{எல்பர்.இன்வி? \"%{mark."
 "num}\">%{mark.mask} </var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:462
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
 msgid "-- add IP --"
 msgstr "-ஐபி சேர்க்கவும்-"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:520
-msgid "-- add MAC --"
-msgstr "-MAC ஐச் சேர்க்கவும்-"
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:518
+msgid "-- add MAC or MAC range --"
+msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:200
 msgid "0"
@@ -49,18 +49,18 @@ msgstr "0"
 msgid "1024"
 msgstr "1024"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:118
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:122
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
 "<var data-tooltip = \"ஏற்றுக்கொள்\"> ஏற்றுக்கொள் </var> %{src? %{dest? முன்னோக்கி: "
 "உள்ளீடு}: வெளியீடு}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:91
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:95
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
 msgstr "<var data-tooltip = \"ஏற்றுக்கொள்\"> மூல மறு எழுதுவதைத் தடுக்கவும் </var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:85
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:89
 msgid ""
 "<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP "
 "<var>%{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
@@ -68,14 +68,14 @@ msgstr ""
 "<var data-tooltip=\"DNAT\">முன்னோக்கி</var> %{dest}%{dest_ip இதற்கு? Ip "
 "<var>%{dest_ip}</var>}%{dest_port? துறைமுகம் <var>%{dest_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:115
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:119
 msgid ""
 "<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
 "<var data-tooltip = \"drop\"> டிராப் </var> %{src? %{dest? முன்னோக்கி: உள்ளீடு}: "
 "வெளியீடு}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:133
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:137
 msgid ""
 "<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
 "</var>"
@@ -83,7 +83,7 @@ msgstr ""
 "<var data-tooltip=\"DSCP\">DSCP ஐ ஒதுக்கவும் </var> வகைப்பாடு<var>%{set_dscp} </"
 "var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:127
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:131
 msgid ""
 "<var data-tooltip=\"HELPER\">Assign conntrack</var> helper "
 "<var%{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
@@ -91,7 +91,7 @@ msgstr ""
 "<தரவு-க்கு-டோல்டிப் = \"எல்பர்\"> கான்ட்ராக் </s> உதவியாளர் <என்பது%{எல்பர்_பெயர்? Data-"
 "toytip = \"%{helper_name}\"}>%{set_helper} </s>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:130
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:134
 msgid ""
 "<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark "
 "<var>%{set_mark?:%{set_xmark}}</var>"
@@ -99,11 +99,11 @@ msgstr ""
 "<var data-tooltip=\"MARK\">%{set_mark? Assign:XOR}</var> தீசுவர் குறி "
 "<var>%{set_mark?:%{set_xmark}}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:88
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:92
 msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
 msgstr "<var data-tooltip = \"Mascverade\"> தானாக மீண்டும் எழுத </var> மூல ஐபி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:124
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:128
 msgid ""
 "<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?forward:input}:"
 "output}"
@@ -111,14 +111,14 @@ msgstr ""
 "<var data-tooltip = \"notrack\"> கண்காணிக்க வேண்டாம் </var> %{src? %{dest? "
 "முன்னோக்கி: உள்ளீடு}: வெளியீடு}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:121
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:125
 msgid ""
 "<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
 "<var data-tooltip = \"நிராகரிக்கவும்\"> நிராகரிக்கவும் </var> %{src? %{dest? "
 "முன்னோக்கி: உள்ளீடு}: வெளியீடு}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:85
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:89
 msgid ""
 "<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
 "<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
@@ -126,19 +126,19 @@ msgstr ""
 "<var data-tooltip=\"SNAT\">நிலையான முறையில் மீண்டும் எழுதப்பட்டது</var> மூலத்திற்கு "
 "%{snat_ip?IP <var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:304
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:308
 msgid "A rewrite IP must be specified!"
 msgstr "மீண்டும் எழுதும் ஐபி குறிப்பிடப்பட வேண்டும்!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:289
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:293
 msgid "ACCEPT - Disable address rewriting"
 msgstr "ஏற்றுக்கொள் - முகவரி மீண்டும் எழுதுவதை முடக்கு"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:222
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:219
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:400
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:201
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:226
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:223
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:405
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:205
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:288
 msgid "Action"
 msgstr "செயல்"
 
@@ -159,19 +159,19 @@ msgstr ""
 "கூடுதல் மூல <em> iptables </em> மண்டல மூல போக்குவரத்தை வகைப்படுத்த வாதங்கள், எ.கா. "
 "<code> -P TCP--SPORT 443 </code> உள்வரும் HTTPS போக்குவரத்தை மட்டுமே பொருத்த."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:107
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:111
 msgid "Address family, Internal IP address must match"
 msgstr "முகவரி குடும்பம், உள் ஐபி முகவரி பொருந்த வேண்டும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:133
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:137
 msgid ""
 "Address family, source address, destination address, rewrite IP address must "
 "match"
 msgstr "முகவரி குடும்பம், மூல முகவரி, இலக்கு முகவரி, ஐபி முகவரி மீண்டும் எழுத வேண்டும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:160
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:182
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:179
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:183
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:101
 msgid "Advanced Settings"
 msgstr "மேம்பட்ட அமைப்புகள்"
@@ -188,14 +188,14 @@ msgstr "<em> மூல மண்டலங்களிலிருந்து �
 msgid "Allow forward to <em>destination zones</em>:"
 msgstr "<em> இலக்கு மண்டலங்கள் </em> க்கு முன்னோக்கி அனுமதிக்கவும்:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:597
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:595
 msgid "Any"
 msgstr "ஏதேனும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:477
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:352
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:368
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:482
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:498
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:356
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:372
 msgid "Any day"
 msgstr "எந்த நாள்"
 
@@ -215,7 +215,7 @@ msgstr ""
 "நிறுவப்பட்ட இணைப்புகளுக்கு கொடுக்கப்பட்ட டி.எச்.சி.பி வகுப்பு அல்லது மதிப்பைப் "
 "பயன்படுத்துங்கள்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:429
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:434
 msgid "Assign the specified connection tracking helper to matched traffic."
 msgstr ""
 "பொருந்திய போக்குவரத்திற்கு குறிப்பிட்ட இணைப்பு கண்காணிப்பு உதவியாளரை நியமிக்கவும்."
@@ -248,7 +248,7 @@ msgstr "கான்ச்ட்ராக் உதவியாளர்கள�
 msgid "Contents have been saved."
 msgstr "உள்ளடக்கங்கள் சேமிக்கப்பட்டுள்ளன."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:745
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:743
 msgid "Continue"
 msgstr "தொடரவும்"
 
@@ -279,7 +279,7 @@ msgid ""
 "rules must use nftables syntax."
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:416
 msgid "DSCP classification"
 msgstr "டி.எச்.சி.பி வகைப்பாடு"
 
@@ -291,21 +291,21 @@ msgstr "டி.எச்.சி.பி குறி"
 msgid "DSCP mark required"
 msgstr "டி.எச்.சி.பி குறி தேவை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:391
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:267
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:396
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:271
 msgid "Destination address"
 msgstr "இலக்கு முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:393
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:275
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:398
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:279
 msgid "Destination port"
 msgstr "இலக்கு துறைமுகம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:385
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:390
 msgid "Destination zone"
 msgstr "இலக்கு மண்டலம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
 msgid "Device name"
 msgstr "சாதன பெயர்"
 
@@ -321,13 +321,13 @@ msgstr ""
 msgid "Drop invalid packets"
 msgstr "தவறான பாக்கெட்டுகளை கைவிடவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:230
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:225
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:234
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:229
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:211
 msgid "Enable"
 msgstr "இயக்கு"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:298
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:301
 msgid "Enable NAT Loopback"
 msgstr "NAT லூப் பேக்கை இயக்கவும்"
 
@@ -335,9 +335,9 @@ msgstr "NAT லூப் பேக்கை இயக்கவும்"
 msgid "Enable SYN-flood protection"
 msgstr "ஒத்திசைவு பாதுகாப்பை இயக்கவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:340
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:459
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:338
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:464
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:342
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:285
 msgid "Enable logging"
 msgstr "பதிவை இயக்கவும்"
@@ -368,11 +368,15 @@ msgstr "இயக்கப்பட்டது"
 msgid "Enables packet and byte count tracking for the set."
 msgstr "தொகுப்பிற்கான பாக்கெட் மற்றும் பைட் எண்ணிக்கை கண்காணிப்பை இயக்குகிறது."
 
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:380
+msgid "Enter a MAC address or a range"
+msgstr ""
+
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "Expecting: %s"
 msgstr "எதிர்பார்ப்பது: %s"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:574
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:572
 msgid ""
 "Expecting: set name, optionally prefixed with \"!\" and followed by up to "
 "three \"src\"/\"dest\" tokens"
@@ -384,17 +388,17 @@ msgstr ""
 "மண்டல போக்குவரத்துக்கு அனுமதிக்கப்பட்ட இணைப்பு கண்காணிப்பு உதவியாளர்களை வெளிப்படையாக "
 "தேர்வுசெய்கிறது"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:266
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:269
 msgid "External IP address"
 msgstr "வெளிப்புற ஐபி முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:271
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:274
 msgid "External port"
 msgstr "வெளிப்புற துறைமுகம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:349
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:468
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:342
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:352
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:473
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:346
 msgid "Extra arguments"
 msgstr "கூடுதல் வாதங்கள்"
 
@@ -426,15 +430,15 @@ msgstr "ஃபயர்வால் - தனிப்பயன் விதி�
 msgid "Firewall - IP sets"
 msgstr "ஃபயர்வால் - ஐபி செட்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:168
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:172
 msgid "Firewall - NAT Rules"
 msgstr "ஃபயர்வால் - நாட் விதிகள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:149
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:153
 msgid "Firewall - Port Forwards"
 msgstr "ஃபயர்வால் - துறைமுகம் முன்னோக்கி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
 msgid "Firewall - Traffic Rules"
 msgstr "ஃபயர்வால் - போக்குவரத்து விதிகள்"
 
@@ -442,7 +446,7 @@ msgstr "ஃபயர்வால் - போக்குவரத்து வ�
 msgid "Firewall - Zone Settings"
 msgstr "ஃபயர்வால் - மண்டல அமைப்புகள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:738
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:736
 msgid "Firewall configuration migration"
 msgstr "ஃபயர்வால் உள்ளமைவு இடம்பெயர்வு"
 
@@ -471,8 +475,8 @@ msgstr ""
 "tooltip=\"உடன் முகமூடி fwmark மதிப்பு %{mark.mask} ஒப்பிடுவதற்கு முன்.\"}}>%{mark."
 "val}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:483
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:488
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
 msgid "Friday"
 msgstr "வெள்ளிக்கிழமை"
 
@@ -521,9 +525,9 @@ msgstr ""
 "name ஐத் தவிர மேக்ச்களை பொருத்துங்கள்? a.k.a. %{item.ival}}. data-tooltip = "
 "\"%{item.val}\"}}>%{item.ival} </var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:159
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:181
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:178
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:163
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:182
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:39
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:100
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:17
@@ -570,17 +574,17 @@ msgstr "Iprsh"
 msgid "IPv4 Masquerading"
 msgstr "முகமூடி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:189
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:193
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:275
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:216
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:220
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:245
 msgid "IPv4 and IPv6"
 msgstr "ஐபிவி 4 மற்றும் ஐபிவி 6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:217
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:194
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:221
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:246
 msgid "IPv4 only"
 msgstr "IPv4 மட்டும்"
@@ -593,14 +597,14 @@ msgstr "Ipvsh"
 msgid "IPv6 Masquerading"
 msgstr "ஐபிவி 6 முகமூடி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:191
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:277
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:218
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:195
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:222
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:247
 msgid "IPv6 only"
 msgstr "IPv6 மட்டும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:247
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
 msgid "Inbound device"
 msgstr "உள்வரும் சாதனம்"
 
@@ -637,15 +641,15 @@ msgctxt "firewall input"
 msgid "Input"
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:287
 msgid "Internal IP address"
 msgstr "உள் ஐபி முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:289
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:292
 msgid "Internal port"
 msgstr "உள் துறைமுகம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:282
 msgid "Internal zone"
 msgstr "உள் மண்டலம்"
 
@@ -661,12 +665,12 @@ msgstr "தவறான டி.எச்.சி.பி குறி"
 msgid "Invalid limit value"
 msgstr "தவறான வரம்பு மதிப்பு"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:382
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:380
 msgid "Limit burst"
 msgstr "வரம்பு வெடிப்பு"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:462
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:346
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:467
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:300
 msgid "Limit log messages"
 msgstr "பதிவு செய்திகளைக் கட்டுப்படுத்துங்கள்"
@@ -675,16 +679,13 @@ msgstr "பதிவு செய்திகளைக் கட்டுப்�
 msgid "Limit matching"
 msgstr "பொருத்துதல் பொருந்தும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:79
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:96
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:72
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:80
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:97
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:73
 msgid ""
-"Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
-"var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
 msgstr ""
-"பொருத்தத்தை கட்டுப்படுத்துங்கள்<var>%{limit.num}</var>நொடிக்குப் "
-"பாக்கெட்டுகள்<var>%{limit.unit}</var>%{limit.burst? வெடித்தது <var>%{limit.burst}"
-"</var>}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:165
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:178
@@ -692,25 +693,27 @@ msgid "Limited masquerading enabled"
 msgstr "வரையறுக்கப்பட்ட முகமூடி இயக்கப்பட்டது"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:349
-msgid "Limits traffic matching to the specified rate."
-msgstr "குறிப்பிட்ட விகிதத்துடன் போக்குவரத்தை பொருத்துகிறது."
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:285
 msgid "Log matched packets on the selected tables to syslog."
 msgstr ""
 "தேர்ந்தெடுக்கப்பட்ட அட்டவணையில் பொருந்திய பாக்கெட்டுகளை சிஸ்லாக் நகரில் பதிவு செய்யுங்கள்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:340
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:459
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:338
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:464
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:342
 msgid "Log matched packets to syslog."
 msgstr "பொருந்திய பாக்கெட்டுகளை சிஸ்லாக் பதிவு செய்யுங்கள்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:303
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:306
 msgid "Loopback source IP"
 msgstr "லூப் பேக் மூல ஐபி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:288
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:292
 msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
 msgstr "மாச்க்வெரேட் - வெளிச்செல்லும் இடைமுக ஐபிக்கு தானாக மீண்டும் எழுதவும்"
 
@@ -718,9 +721,9 @@ msgstr "மாச்க்வெரேட் - வெளிச்செல்ல
 msgid "MSS clamping"
 msgstr "எம்.எச்.எச் கிளம்பிங்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:211
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:190
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:215
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:212
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:194
 msgid "Match"
 msgstr "போட்டி"
 
@@ -728,11 +731,11 @@ msgstr "போட்டி"
 msgid "Match DSCP"
 msgstr "பொருந்தும் டிஎச்சிபி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:292
 msgid "Match ICMP type"
 msgstr "ICMP வகை பொருந்தவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:537
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:535
 msgid ""
 "Match against one or more named sets. All listed sets must match (logical "
 "AND). Append <code>src</code> or <code>dest</code> per set field to override "
@@ -740,38 +743,38 @@ msgid ""
 "match."
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:244
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
 msgid "Match device"
 msgstr "பொருந்தும் சாதனம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:268
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:272
 msgid "Match forwarded traffic directed at the given IP address."
 msgstr "கொடுக்கப்பட்ட ஐபி முகவரியில் அனுப்பப்பட்ட முன்னோக்கி போக்குவரத்து."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:276
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:280
 msgid ""
 "Match forwarded traffic directed at the given destination port or port range."
 msgstr ""
 "கொடுக்கப்பட்ட இலக்கு துறைமுகம் அல்லது துறைமுகம் வரம்பில் அனுப்பப்பட்ட முன்னோக்கி "
 "போக்குவரத்தை பொருத்தவும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:255
 msgid "Match forwarded traffic from this IP or range."
 msgstr "இந்த ஐபி அல்லது வரம்பிலிருந்து முன்னோக்கி அனுப்பப்பட்ட போக்குவரத்தை பொருத்தவும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:263
 msgid ""
 "Match forwarded traffic originating from the given source port or port range."
 msgstr ""
 "கொடுக்கப்பட்ட மூல துறைமுகம் அல்லது துறைமுகம் வரம்பிலிருந்து தோன்றும் முன்னோக்கி "
 "அனுப்பப்பட்ட போக்குவரத்து."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:318
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:436
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:321
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:441
 msgid "Match helper"
 msgstr "போட்டி உதவியாளர்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:272
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:275
 msgid ""
 "Match incoming traffic directed at the given destination port or port range "
 "on this host"
@@ -783,8 +786,8 @@ msgstr ""
 msgid "Match mark"
 msgstr "போட்டி குறி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:318
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:436
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:321
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:441
 msgid "Match traffic using the specified connection tracking helper."
 msgstr "குறிப்பிட்ட இணைப்பு கண்காணிப்பு உதவியாளரைப் பயன்படுத்தி போக்குவரத்தை பொருத்துங்கள்."
 
@@ -792,7 +795,7 @@ msgstr "குறிப்பிட்ட இணைப்பு கண்கா�
 msgid "Matches a specific firewall mark or a range of different marks."
 msgstr "ஒரு குறிப்பிட்ட ஃபயர்வால் குறி அல்லது வெவ்வேறு மதிப்பெண்களுடன் பொருந்துகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:329
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:333
 msgid "Matches forwarded traffic using the specified outbound network device."
 msgstr ""
 "குறிப்பிட்ட வெளிச்செல்லும் பிணைய சாதனத்தைப் பயன்படுத்தி முன்னோக்கி போக்குவரத்தை "
@@ -810,7 +813,7 @@ msgstr "அதிகபட்ச உள்ளீடுகள்"
 msgid "Max Length"
 msgstr "அதிகபட்ச நீளம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:383
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:381
 msgid ""
 "Maximum initial number of packets to match: this number gets recharged by "
 "one every time the limit specified above is not reached, up to this number."
@@ -818,22 +821,22 @@ msgstr ""
 "பொருந்த வேண்டிய அதிகபட்ச ஆரம்ப பாக்கெட்டுகள்: மேலே குறிப்பிடப்பட்டுள்ள வரம்பை எட்டாத "
 "ஒவ்வொரு முறையும் இந்த எண்ணிக்கை வரை இந்த எண்ணிக்கை ரீசார்ச் செய்யப்படுகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:479
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:354
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
 msgid "Monday"
 msgstr "திங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:364
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:368
 msgid "Month Days"
 msgstr "மாத நாட்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:175
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:44
 msgid "NAT Rules"
 msgstr "நாட் விதிகள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:169
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:173
 msgid ""
 "NAT rules allow fine grained control over the source IP to use for outbound "
 "or forwarded traffic."
@@ -841,10 +844,10 @@ msgstr ""
 "நாட் விதிகள் மூல ஐபி மீது சிறந்த தானியக் கட்டுப்பாட்டை வெளிச்செல்லும் அல்லது அனுப்பப்பட்ட "
 "போக்குவரத்திற்கு பயன்படுத்த அனுமதிக்கின்றன."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:181
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:185
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:42
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:204
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:190
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:116
 msgid "Name"
 msgstr "பெயர்"
@@ -861,19 +864,19 @@ msgstr "எதுவுமில்லை"
 msgid "Not fully compatible with QoS/SQM."
 msgstr "QoS/SQM உடன் முழுமையாக பொருந்தாது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:267
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:270
 msgid "Only match incoming traffic directed at the given IP address."
 msgstr "கொடுக்கப்பட்ட ஐபி முகவரியில் இயக்கப்பட்ட உள்வரும் போக்குவரத்தை மட்டுமே பொருத்துங்கள்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:248
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:252
 msgid "Only match incoming traffic from these MACs."
 msgstr "இந்த மேக்சிலிருந்து உள்வரும் போக்குவரத்தை மட்டுமே பொருத்துகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:253
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:256
 msgid "Only match incoming traffic from this IP or range."
 msgstr "இந்த ஐபி அல்லது வரம்பிலிருந்து உள்வரும் போக்குவரத்தை மட்டுமே பொருத்தவும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:261
 msgid ""
 "Only match incoming traffic originating from the given source port or port "
 "range on the client host"
@@ -881,12 +884,12 @@ msgstr ""
 "கிளையன்ட் ஓச்டில் கொடுக்கப்பட்ட மூல துறைமுகம் அல்லது துறைமுகம் வரம்பிலிருந்து தோன்றும் "
 "உள்வரும் போக்குவரத்தை மட்டுமே பொருத்துங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:328
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:252
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:332
 msgid "Outbound device"
 msgstr "வெளிச்செல்லும் சாதனம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:247
 msgid "Outbound zone"
 msgstr "வெளிச்செல்லும் மண்டலம்"
 
@@ -912,9 +915,9 @@ msgstr ""
 "code>. தரவுவகைகள்: <code>ip, port, mac, net, set</code>.<br />திசைமுன்னொட்டுகள் "
 "விருப்பமானவை.<br />*Note: datatype <code>set</code> is unsupported in fw4."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:469
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:474
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
 msgid "Passes additional arguments to iptables. Use with care!"
 msgstr "IPTABLES க்கு கூடுதல் வாதங்களை அனுப்புகிறது. கவனத்துடன் பயன்படுத்தவும்!"
 
@@ -936,12 +939,12 @@ msgstr ""
 msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
 msgstr "சிஐடிஆர், சப்நெட், புரவலன் ஐபிக்கள் போன்றவற்றின் கோப்புக்கான பாதை <br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:152
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:26
 msgid "Port Forwards"
 msgstr "துறைமுகம் முன்னோக்கி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:150
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:154
 msgid ""
 "Port forwarding allows remote computers on the Internet to connect to a "
 "specific computer or service within the private LAN."
@@ -953,18 +956,18 @@ msgstr ""
 msgid "Port range"
 msgstr "துறைமுகம் வீச்சு"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:235
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:284
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:239
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:243
 msgid "Protocol"
 msgstr "நெறிமுறை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:290
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:293
 msgid ""
 "Redirect matched incoming traffic to the given port on the internal host"
 msgstr "உள் ஓச்டில் கொடுக்கப்பட்ட துறைமுகத்திற்கு உள்வரும் போக்குவரத்தை திருப்பி விடுங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:285
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:288
 msgid "Redirect matched incoming traffic to the specified internal host"
 msgstr "குறிப்பிட்ட உள் ஓச்டுக்கு உள்வரும் போக்குவரத்தை திருப்பி விடுங்கள்"
 
@@ -972,7 +975,7 @@ msgstr "குறிப்பிட்ட உள் ஓச்டுக்கு 
 msgid "Refer To External Set"
 msgstr "வெளிப்புற தொகுப்பைப் பார்க்கவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:312
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:315
 msgid "Reflection zones"
 msgstr "பிரதிபலிப்பு மண்டலங்கள்"
 
@@ -988,28 +991,28 @@ msgstr "கொடுக்கப்பட்ட இலக்கு சப்ந�
 msgid "Restrict Masquerading to given source subnets"
 msgstr "கொடுக்கப்பட்ட மூல சப்நெட்டுகளுக்கு முகமூடி அணிவதை கட்டுப்படுத்துங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:272
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:217
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:244
 msgid "Restrict to address family"
 msgstr "குடும்பத்தை நிவர்த்தி செய்ய தடை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:294
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:298
 msgid "Rewrite IP address"
 msgstr "ஐபி முகவரியை மீண்டும் எழுதவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:299
 msgid "Rewrite matched traffic to the specified source IP address."
 msgstr "குறிப்பிட்ட மூல ஐபி முகவரிக்கு பொருந்திய போக்குவரத்தை மீண்டும் எழுதவும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:310
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
 msgid "Rewrite matched traffic to the specified source port or port range."
 msgstr ""
 "குறிப்பிட்ட மூல துறைமுகம் அல்லது துறைமுகம் வரம்பிற்கு பொருந்திய போக்குவரத்தை மீண்டும் "
 "எழுதவும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:309
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:313
 msgid "Rewrite port"
 msgstr "துறைமுகம் மீண்டும் எழுதவும்"
 
@@ -1017,12 +1020,12 @@ msgstr "துறைமுகம் மீண்டும் எழுதவு�
 msgid "Routing/NAT Offloading"
 msgstr "ரூட்டிங்/நாட் ஆஃப்லோடிங்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:291
 msgid "SNAT - Rewrite to specific source IP or port"
 msgstr "ச்னாட் - குறிப்பிட்ட மூல ஐபி அல்லது போர்ட்டுக்கு மீண்டும் எழுதவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:363
 msgid "Saturday"
 msgstr "காரிக்கிழமை"
 
@@ -1047,32 +1050,35 @@ msgstr "ரூட்டிங்/NAT க்கான மென்பொருள
 msgid "Software flow offloading"
 msgstr "மென்பொருள் ஓட்டம் ஆஃப்லோடிங்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:252
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:255
 msgid "Source IP address"
 msgstr "மூல ஐபி முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:247
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:375
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:251
 msgid "Source MAC address"
 msgstr "மூல MAC முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:376
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:250
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:379
+msgid "Source MAC address (range)"
+msgstr ""
+
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:381
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:254
 msgid "Source address"
 msgstr "மூல முகவரி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:257
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:378
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:260
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:383
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:262
 msgid "Source port"
 msgstr "மூல துறைமுகம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:367
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:371
 msgid "Source zone"
 msgstr "மூல மண்டலம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:265
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:269
 msgid ""
 "Specifies whether to tie this traffic rule to a specific inbound or outbound "
 "network device."
@@ -1080,7 +1086,7 @@ msgstr ""
 "இந்த போக்குவரத்து விதியை ஒரு குறிப்பிட்ட உள்வரும் அல்லது வெளிச்செல்லும் பிணைய சாதனத்துடன் "
 "இணைக்க வேண்டுமா என்பதைக் குறிப்பிடுகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:303
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:306
 msgid ""
 "Specifies whether to use the external or the internal IP address for "
 "reflected traffic."
@@ -1088,23 +1094,23 @@ msgstr ""
 "பிரதிபலித்த போக்குவரத்திற்கு வெளிப்புற அல்லது உள் ஐபி முகவரியைப் பயன்படுத்தலாமா என்பதைக் "
 "குறிப்பிடுகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:508
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:383
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:513
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:387
 msgid "Start Date (yyyy-mm-dd)"
 msgstr "தொடக்க தேதி (YYYYY-MM-DD)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:500
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:375
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:505
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:379
 msgid "Start Time (hh:mm:ss)"
 msgstr "தொடக்க நேரம் (HH: MM: SS)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:512
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:387
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:517
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:391
 msgid "Stop Date (yyyy-mm-dd)"
 msgstr "நிறுத்த தேதி (YYYYY-MM-DD)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:504
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:379
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:509
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:383
 msgid "Stop Time (hh:mm:ss)"
 msgstr "நிறுத்த நேரம் (HH: MM: SS)"
 
@@ -1112,12 +1118,12 @@ msgstr "நிறுத்த நேரம் (HH: MM: SS)"
 msgid "Storage Method"
 msgstr "சேமிப்பக முறை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:478
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:483
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
 msgid "Sunday"
 msgstr "ஞாயிற்றுக்கிழமை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:739
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:737
 msgid ""
 "The existing firewall configuration needs to be changed for LuCI to function "
 "properly."
@@ -1164,22 +1170,22 @@ msgstr ""
 "மூடப்பட்ட நெட்வொர்க்குகள் </em> இந்த மண்டலத்தின் உறுப்பினர்கள் எந்த நெட்வொர்க்குகள் உள்ளன "
 "என்பதைக் குறிப்பிடுகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:482
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:487
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:361
 msgid "Thursday"
 msgstr "வியாழக்கிழமை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:183
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:180
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:187
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
 msgid "Time Restrictions"
 msgstr "நேர கட்டுப்பாடுகள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:516
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:391
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:521
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:395
 msgid "Time in UTC"
 msgstr "UTC இல் நேரம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:239
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:243
 msgid "Time restrictions are enabled for this rule"
 msgstr "இந்த விதிக்கு நேர கட்டுப்பாடுகள் இயக்கப்பட்டுள்ளன"
 
@@ -1222,16 +1228,16 @@ msgstr ""
 "பொருத்துங்கள்.\" {item.Inv? data-tooltip = \" %{item.val} தவிர துறைமுகங்களை "
 "பொருத்துங்கள்.\""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:429
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:434
 msgid "Tracking helper"
 msgstr "கண்காணிப்பு உதவியாளர்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:174
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:178
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:35
 msgid "Traffic Rules"
 msgstr "போக்குவரத்து விதிகள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:172
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:176
 msgid ""
 "Traffic rules define policies for packets travelling between different "
 "zones, for example to reject traffic between certain hosts or to open WAN "
@@ -1241,8 +1247,8 @@ msgstr ""
 "கொள்கைகளை வரையறுக்கின்றன, எடுத்துக்காட்டாக சில ஓச்ட்களுக்கு இடையிலான போக்குவரத்தை "
 "நிராகரிக்க அல்லது திசைவியில் வான் துறைமுகங்களைத் திறக்க."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:480
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:355
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:485
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
 msgid "Tuesday"
 msgstr "செவ்வாய்க்கிழமை"
 
@@ -1258,23 +1264,23 @@ msgstr ""
 "அலகு: விநாடிகள். இயல்புநிலை <code> 0 </code> என்றால் நுழைவு தொகுப்பில் நிரந்தரமாகச் "
 "சேர்க்கப்படுகிறது. <br /> மிகுதிஅளவு: 2147483 வினாடிகள்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:333
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:451
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:336
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:456
 msgid "Unknown or not installed conntrack helper \"%s\""
 msgstr "தெரியாத அல்லது நிறுவப்படாத கான்ட்ராக் எல்பர் \"%s\""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:183
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:187
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:191
 msgid "Unnamed NAT"
 msgstr "பெயரிடப்படாத நாட்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:167
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:182
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
 msgid "Unnamed forward"
 msgstr "பெயரிடப்படாத முன்னோக்கி"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:205
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:194
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:209
 msgid "Unnamed rule"
 msgstr "பெயரிடப்படாத விதி"
 
@@ -1282,11 +1288,11 @@ msgstr "பெயரிடப்படாத விதி"
 msgid "Unnamed zone"
 msgstr "பெயரிடப்படாத மண்டலம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:643
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:641
 msgid "Unrecognized protocol"
 msgstr "அங்கீகரிக்கப்படாத நெறிமுறை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:740
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:738
 msgid ""
 "Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
 "be converted to \"nat\" sections and the firewall will be restarted to apply "
@@ -1295,16 +1301,16 @@ msgstr ""
 "\"தொடரவும்\", இலக்கு \"ச்னாட்\" உடன் \"தொடருங்கள்\" பிரிவுகள் \"NAT\" பிரிவுகளாக "
 "மாற்றப்படும், மேலும் புதுப்பிக்கப்பட்ட உள்ளமைவைப் பயன்படுத்த ஃபயர்வால் மறுதொடக்கம் செய்யப்படும்."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:307
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:310
 msgid "Use external IP address"
 msgstr "வெளிப்புற ஐபி முகவரியைப் பயன்படுத்தவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:306
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
 msgid "Use internal IP address"
 msgstr "உள் ஐபி முகவரியைப் பயன்படுத்தவும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:536
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:319
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:534
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:323
 msgid "Use ipset"
 msgstr "Ipset ஐப் பயன்படுத்தவும்"
 
@@ -1328,17 +1334,17 @@ msgstr ""
 msgid "Valid firewall mark required"
 msgstr "செல்லுபடியாகும் ஃபயர்வால் குறி தேவை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:481
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:356
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:486
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:360
 msgid "Wednesday"
 msgstr "புதன்கிழமை"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:473
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:478
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:352
 msgid "Week Days"
 msgstr "வார நாட்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:410
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
 msgid "XOR firewall mark"
 msgstr "Xor ஃபயர்வால் குறி"
 
@@ -1362,7 +1368,7 @@ msgstr "மண்டலம் ⇒ முன்னோக்கி"
 msgid "Zones"
 msgstr "மண்டலங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:312
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:315
 msgid ""
 "Zones from which reflection rules shall be created. If unset, only the "
 "destination zone is used."
@@ -1370,29 +1376,29 @@ msgstr ""
 "பிரதிபலிப்பு விதிகள் உருவாக்கப்படும் மண்டலங்கள். அமைக்கப்படாவிட்டால், இலக்கு மண்டலம் மட்டுமே "
 "பயன்படுத்தப்படுகிறது."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:405
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:410
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:56
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:146
 msgid "accept"
 msgstr "ஏற்றுக்கொள்"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:462
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:485
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:262
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:293
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:320
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:381
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:396
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:431
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:438
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:263
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:483
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:265
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:296
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:323
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:386
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:401
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:436
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:443
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:267
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:283
 msgid "any"
 msgstr "ஏதேனும்"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:86
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:44
@@ -1400,20 +1406,20 @@ msgstr "ஏதேனும்"
 msgid "any zone"
 msgstr "எந்த மண்டலம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:293
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:297
 msgid "any/all"
 msgstr "ஏதேனும்/அனைத்தும்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:409
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:414
 msgid "apply firewall mark"
 msgstr "ஃபயர்வால் அடையாளத்தைப் பயன்படுத்துங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:408
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:413
 msgid "assign conntrack helper"
 msgstr "கான்ட்ராக் உதவியாளரை ஒதுக்குங்கள்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:192
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:196
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:223
 msgid "automatic"
 msgstr "தானியங்கி"
 
@@ -1451,15 +1457,15 @@ msgstr "dest_port: இலக்கு துறைமுகம்"
 msgid "dest_set: Destination ipset*"
 msgstr "dest_set: இலக்கு ipset*"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:317
 msgid "do not rewrite"
 msgstr "மீண்டும் எழுத வேண்டாம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:407
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:412
 msgid "don't track"
 msgstr "கண்காணிக்க வேண்டாம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:409
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:55
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:145
 msgid "drop"
@@ -1529,7 +1535,7 @@ msgstr "இல்லை: (துணை) இல்லை"
 msgid "port: Port"
 msgstr "போர்ட்: துறைமுகம்"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:406
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:54
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:144
 msgid "reject"
@@ -1567,7 +1573,7 @@ msgstr "SRC_PORT: மூல துறைமுகம்"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:62
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:86
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
 msgid "this device"
@@ -1583,7 +1589,7 @@ msgstr "இந்த புதிய மண்டலம்"
 msgid "unlimited"
 msgstr "வரம்பற்றது"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:246
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
 msgid "unspecified"
 msgstr "குறிப்பிடப்படாத"
 
@@ -1595,6 +1601,20 @@ msgstr "65536 உள்ளீடுகள் வரை."
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "valid firewall mark"
 msgstr "செல்லுபடியாகும் ஃபயர்வால் குறி"
+
+#~ msgid "-- add MAC --"
+#~ msgstr "-MAC ஐச் சேர்க்கவும்-"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "பொருத்தத்தை கட்டுப்படுத்துங்கள்<var>%{limit.num}</var>நொடிக்குப் "
+#~ "பாக்கெட்டுகள்<var>%{limit.unit}</var>%{limit.burst? வெடித்தது <var>%{limit."
+#~ "burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "குறிப்பிட்ட விகிதத்துடன் போக்குவரத்தை பொருத்துகிறது."
 
 #~ msgid ""
 #~ "Custom rules allow you to execute arbitrary iptables commands which are "

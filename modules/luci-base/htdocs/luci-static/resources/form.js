@@ -2796,14 +2796,16 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 	 * @private
 	 * @param {string} section_id
 	 * @param {boolean} put_next
+	 * @param {Event} ev
 	 * @param {string} name
 	 * @returns {null}
 	 */
 	handleClone(section_id, put_next, ev, name) {
 		let config_name = this.uciconfig || this.map.config;
 
-		this.map.data.clone(config_name, this.sectiontype, section_id, put_next, name);
-		return this.map.save(null, true);
+		return this.map.save(() => {
+			this.map.data.clone(config_name, this.sectiontype, section_id, put_next, name);
+		}, true);
 	},
 
 	/**

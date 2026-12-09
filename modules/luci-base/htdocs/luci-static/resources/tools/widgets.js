@@ -119,8 +119,6 @@ var CBIZoneSelect = form.ListValue.extend({
 		for (let zone of this.zones) {
 			const name = zone.getName();
 			const networks = zone.getNetworks();
-			const zoneDevices = zone.getDevices();
-			const subnets = zone.getSubnets();
 			const ifaces = [];
 
 			if (!this.filter(section_id, name))
@@ -129,10 +127,8 @@ var CBIZoneSelect = form.ListValue.extend({
 			for (let n of networks) {
 				const network = this.lookupNetwork(n);
 
-				if (!network) {
-					ifaces.push(E('span', { 'class': 'ifacebadge' }, [ n ]));
+				if (!network)
 					continue;
-				}
 
 				const span = E('span', {
 					'class': 'ifacebadge' + (network.isUp() ? ' ifacebadge-active' : '')
@@ -152,12 +148,6 @@ var CBIZoneSelect = form.ListValue.extend({
 
 				ifaces.push(span);
 			}
-
-			if (zoneDevices.length)
-				ifaces.push(E('span', { 'class': 'ifacebadge' }, [ _('Devices'), ': ', zoneDevices.join(', ') ]));
-
-			if (subnets.length)
-				ifaces.push(E('span', { 'class': 'ifacebadge' }, [ _('Subnets'), ': ', subnets.join(', ') ]));
 
 			if (!ifaces.length)
 				ifaces.push(E('em', _('(empty)')));
@@ -470,6 +460,9 @@ const CBIIPSelect = form.ListValue.extend({
 });
 
 
+/* Style of badges for networks that don't exist (yet) */
+const unknownBadgeStyle = 'background:repeating-linear-gradient(45deg,rgba(204,204,204,0.5),rgba(204,204,204,0.5) 5px,rgba(255,255,255,0.5) 5px,rgba(255,255,255,0.5) 10px)';
+
 var CBINetworkSelect = form.ListValue.extend({
 	__name__: 'CBI.NetworkSelect',
 
@@ -504,6 +497,13 @@ var CBINetworkSelect = form.ListValue.extend({
 		return span;
 	},
 
+	/* Render the badge of a configured or typed network that doesn't exist */
+	renderUnknownBadge(name) {
+		return E('span', { 'class': 'ifacebadge', 'style': unknownBadgeStyle }, [
+			name + ': ', E('em', '(%s)'.format(this.createlabel || _('create')))
+		]);
+	},
+
 	renderWidget(section_id, option_index, cfgvalue) {
 		let values = L.toArray((cfgvalue != null) ? cfgvalue : this.default);
 		const choices = {};
@@ -515,7 +515,7 @@ var CBINetworkSelect = form.ListValue.extend({
 		values = [];
 
 		if (!this.multiple && (this.rmempty || this.optional))
-			choices[''] = E('em', _('unspecified'));
+			choices[''] = E('em', this.emptylabel || _('unspecified'));
 
 		for (let network of this.networks) {
 			const name = network.getName();
@@ -535,13 +535,25 @@ var CBINetworkSelect = form.ListValue.extend({
 			choices[name] = this.renderIfaceBadge(network);
 		}
 
+		if (this.keepunknown) {
+			for (const name in checked) {
+				if (name && !choices.hasOwnProperty(name)) {
+					const network = this.networks.find(n => n.getName() == name);
+
+					values.push(name);
+					choices[name] = network ? this.renderIfaceBadge(network)
+						: this.renderUnknownBadge(name);
+				}
+			}
+		}
+
 		const widget = new ui.Dropdown(this.multiple ? values : values[0], choices, {
 			id: this.cbid(section_id),
 			sort: true,
 			multiple: this.multiple,
 			optional: this.optional || this.rmempty,
 			disabled: (this.readonly != null) ? this.readonly : this.map.readonly,
-			select_placeholder: E('em', _('unspecified')),
+			select_placeholder: E('em', this.emptylabel || _('unspecified')),
 			display_items: this.display_size || this.size || 3,
 			dropdown_items: this.dropdown_size || this.size || 5,
 			datatype: this.multiple ? 'list(uciname)' : 'uciname',
@@ -549,8 +561,8 @@ var CBINetworkSelect = form.ListValue.extend({
 			create: !this.nocreate,
 			create_markup: '' +
 				'<li data-value="{{value}}">' +
-					'<span class="ifacebadge" style="background:repeating-linear-gradient(45deg,rgba(204,204,204,0.5),rgba(204,204,204,0.5) 5px,rgba(255,255,255,0.5) 5px,rgba(255,255,255,0.5) 10px)">' +
-						'{{value}}: <em>('+_('create')+')</em>' +
+					'<span class="ifacebadge" style="' + unknownBadgeStyle + '">' +
+						'{{value}}: <em>('+(this.createlabel || _('create'))+')</em>' +
 					'</span>' +
 				'</li>'
 		});
@@ -562,6 +574,7 @@ var CBINetworkSelect = form.ListValue.extend({
 		const cfgvalue = this.cfgvalue(section_id);
 		const values = L.toArray((cfgvalue != null) ? cfgvalue : this.default);
 		const rv = E([]);
+		const shown = [];
 
 		for (let network of this.networks) {
 			const name = network.getName();
@@ -573,10 +586,20 @@ var CBINetworkSelect = form.ListValue.extend({
 				L.dom.append(rv, ' ');
 
 			L.dom.append(rv, this.renderIfaceBadge(network));
+			shown.push(name);
+		}
+
+		if (this.keepunknown) {
+			for (const name of values.filter(v => !shown.includes(v))) {
+				if (rv.firstChild)
+					L.dom.append(rv, ' ');
+
+				L.dom.append(rv, this.renderUnknownBadge(name));
+			}
 		}
 
 		if (!rv.firstChild)
-			rv.appendChild(E('em', _('unspecified')));
+			rv.appendChild(E('em', this.emptylabel || _('unspecified')));
 
 		return rv;
 	},
@@ -701,15 +724,13 @@ var CBIDeviceSelect = form.ListValue.extend({
 				if (choices.hasOwnProperty(k))
 					continue;
 
-				const isPattern = this.firewallPatterns && /^!?[^!+]+\+$/.test(k);
-
 				choices[k] = E([
 					E('img', {
-						'title': isPattern ? _('Interface pattern') : _('Absent Interface'),
+						'title': _('Absent Interface'),
 						'src': L.resource('icons/ethernet_disabled.svg')
 					}),
 					E('span', { 'class': 'hide-open' }, [ k ]),
-					E('span', { 'class': 'hide-close'}, [ '%s: "%h"'.format(isPattern ? _('Interface pattern') : _('Absent Interface'), k) ])
+					E('span', { 'class': 'hide-close'}, [ '%s: "%h"'.format(_('Absent Interface'), k) ])
 				]);
 
 				values.push(k);
@@ -740,19 +761,238 @@ var CBIDeviceSelect = form.ListValue.extend({
 	},
 });
 
+var CBIFolderSelect = form.Value.extend({
+	__name__: 'CBI.FolderSelect',
+
+	rootPath: '/',
+	allowCreate: true,
+
+	renderWidget(section_id, option_index, cfgvalue) {
+		var inputEl = this.super('renderWidget', [section_id, option_index, cfgvalue]);
+
+		inputEl.style.flex = '1 1 auto';
+		inputEl.style.minWidth = '0';
+		if (inputEl.tagName !== 'INPUT') {
+			var textInput = inputEl.querySelector('input[type="text"]');
+			if (textInput)
+				textInput.style.width = '100%';
+		}
+
+		var browseBtn = E('button', {
+			'type': 'button',
+			'class': 'cbi-button cbi-button-action',
+			'title': _('Browse…'),
+			'aria-label': _('Browse…'),
+			'style': 'flex: 0 0 auto; padding: 0 .6em;',
+			'click': ui.createHandlerFn(this, function() {
+				var uiEl = this.getUIElement(section_id);
+				var currentVal = ((uiEl ? uiEl.getValue() : '') || '').trim();
+				var startPath = currentVal || this.rootPath || '/';
+
+				this.openBrowserModal(startPath, function(selectedPath) {
+					if (uiEl)
+						uiEl.setValue(selectedPath);
+				});
+			})
+		}, '…');
+
+		return E('div', { 'style': 'display: flex; align-items: center; gap: 4px; width: 100%;' }, [
+			inputEl,
+			browseBtn
+		]);
+	},
+
+	openBrowserModal(initialPath, onSelect) {
+		var self = this;
+		var currentPath = initialPath;
+		var prevModal = document.body.classList.contains('modal-overlay-active')
+			? document.querySelector('#modal_overlay .modal') : null;
+		var prevChildren = prevModal ? Array.prototype.slice.call(prevModal.childNodes) : null;
+		var prevClass = prevModal ? prevModal.className : null;
+		var prevStyle = prevModal ? prevModal.getAttribute('style') : null;
+
+		var restoreOrHideModal = function() {
+			if (prevChildren && prevModal) {
+				prevModal.className = prevClass;
+				if (prevStyle !== null)
+					prevModal.setAttribute('style', prevStyle);
+				else
+					prevModal.removeAttribute('style');
+
+				while (prevModal.firstChild)
+					prevModal.removeChild(prevModal.firstChild);
+				prevChildren.forEach(function(node) {
+					prevModal.appendChild(node);
+				});
+			} else {
+				ui.hideModal();
+			}
+		};
+
+		var listContainer = E('div', {
+			'class': 'cbi-section',
+			'style': 'max-height: 300px; overflow-y: auto; border: 1px solid var(--border-color-medium, #ccc); margin: 8px 0;'
+		});
+		var pathDisplay = E('code', {}, currentPath);
+
+		var renderDirectory = function(targetPath) {
+			return fs.list(targetPath).catch(function() {
+				targetPath = self.rootPath || '/';
+				return fs.list(targetPath);
+			}).then(function(entries) {
+				currentPath = targetPath;
+				pathDisplay.textContent = currentPath;
+
+				var resolved = entries.filter(function(e) {
+					return e.type === 'directory' ||
+						(e.type === 'symlink' && e.target && e.target.type === 'directory');
+				});
+
+				var items = [];
+
+				if (currentPath !== '/') {
+					var parentPath = currentPath.replace(/\/+$/, '').replace(/\/[^/]+$/, '') || '/';
+					items.push(E('div', {
+						'style': 'padding: 6px 10px; cursor: pointer; border-bottom: 1px solid var(--border-color-low, #eee);',
+						'click': function() { renderDirectory(parentPath); }
+					}, '..'));
+				}
+
+				var dirs = resolved
+					.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+				if (dirs.length === 0) {
+					items.push(E('div', {
+						'style': 'padding: 8px 10px; opacity: 0.6;'
+					}, _('No subdirectories')));
+				}
+
+				dirs.forEach(function(dir) {
+					var nextPath = (currentPath === '/' ? '' : currentPath) + '/' + dir.name;
+					items.push(E('div', {
+						'style': 'padding: 6px 10px; cursor: pointer; border-bottom: 1px solid var(--border-color-low, #eee);',
+						'click': function() { renderDirectory(nextPath); }
+					}, dir.name + '/'));
+				});
+
+				while (listContainer.firstChild)
+					listContainer.removeChild(listContainer.firstChild);
+
+				items.forEach(function(item) {
+					listContainer.appendChild(item);
+				});
+			});
+		};
+
+		var modalContent = [
+			E('p', {}, [ _('Current directory: '), pathDisplay ]),
+			listContainer
+		];
+
+		if (this.allowCreate) {
+			var newDirInput = E('input', {
+				'type': 'text',
+				'class': 'cbi-input-text',
+				'placeholder': _('New folder name')
+			});
+			var createBtn = E('button', {
+				'type': 'button',
+				'class': 'cbi-button cbi-button-add',
+				'click': ui.createHandlerFn(this, function() {
+					var name = newDirInput.value.trim();
+					if (!name || name === '.' || name === '..' || name.indexOf('/') !== -1)
+						return;
+					var fullPath = (currentPath === '/' ? '' : currentPath) + '/' + name;
+					return fs.exec('/bin/mkdir', ['-p', fullPath]).then(function(res) {
+						if (res.code !== 0) {
+							ui.addNotification(null, E('p', {}, _('Failed to create directory: %s').format(res.stderr || _('Unknown error'))), 'danger');
+							return;
+						}
+						newDirInput.value = '';
+						return renderDirectory(fullPath);
+					});
+				})
+			}, _('Create Folder'));
+
+			modalContent.push(E('div', { 'style': 'display: flex; gap: 6px; margin-top: 8px;' }, [
+				newDirInput,
+				createBtn
+			]));
+		}
+
+		modalContent.push(E('div', { 'class': 'right', 'style': 'margin-top: 12px;' }, [
+			E('button', {
+				'type': 'button',
+				'class': 'btn',
+				'click': restoreOrHideModal
+			}, _('Cancel')),
+			' ',
+			E('button', {
+				'type': 'button',
+				'class': 'btn cbi-button-positive',
+				'click': function() {
+					restoreOrHideModal();
+					onSelect(currentPath);
+				}
+			}, _('Select Folder'))
+		]));
+
+		renderDirectory(initialPath).then(function() {
+			ui.showModal(_('Select Directory'), modalContent);
+		});
+	}
+});
+
 var CBIUserSelect = form.ListValue.extend({
 	__name__: 'CBI.UserSelect',
 
 	load(section_id) {
-		return getUsers().then(L.bind(function(users) {
+		return Promise.all([
+			getUsers(),
+			this.groups ? getGroups() : []
+		]).then(L.bind(function(res) {
+			var users = res[0],
+			    groups = res[1],
+			    prefixes = L.toArray(this.groups === true ? '@' : this.groups);
+
 			delete this.keylist;
 			delete this.vallist;
-			for (var i = 0; i < users.length; i++) {
+
+			for (var i = 0; i < users.length; i++)
 				this.value(users[i]);
-			}
+
+			for (var p = 0; p < prefixes.length; p++)
+				for (var j = 0; j < groups.length; j++)
+					this.value(prefixes[p] + groups[j]);
 
 			return this.super('load', section_id);
 		}, this));
+	},
+
+	renderWidget(section_id, option_index, cfgvalue) {
+		if (this.multiple)
+			return form.MultiValue.prototype.renderWidget.apply(this, arguments);
+
+		return this.super('renderWidget', section_id, option_index, cfgvalue);
+	},
+
+	cfgvalue(section_id, set_value) {
+		const val = this.super('cfgvalue', arguments);
+
+		if (!this.multiple)
+			return val;
+
+		return L.toArray(val).join(' ').split(/[\s,]+/).filter(Boolean);
+	},
+
+	write(section_id, formvalue) {
+		if (!this.multiple)
+			return this.super('write', section_id, formvalue);
+
+		var list = L.toArray(formvalue).map(function(u) { return u.trim(); }).filter(Boolean);
+		if (list.length === 0)
+			return this.remove(section_id);
+		return this.super('write', section_id, list.join(this.delimiter || ' '));
 	},
 
 	filter(section_id, value) {
@@ -765,6 +1005,8 @@ var CBIGroupSelect = form.ListValue.extend({
 
 	load(section_id) {
 		return getGroups().then(L.bind(function(groups) {
+			delete this.keylist;
+			delete this.vallist;
 			for (var i = 0; i < groups.length; i++) {
 				this.value(groups[i]);
 			}
@@ -785,6 +1027,7 @@ return L.Class.extend({
 	IPSelect: CBIIPSelect,
 	NetworkSelect: CBINetworkSelect,
 	DeviceSelect: CBIDeviceSelect,
+	FolderSelect: CBIFolderSelect,
 	UserSelect: CBIUserSelect,
 	GroupSelect: CBIGroupSelect,
 });

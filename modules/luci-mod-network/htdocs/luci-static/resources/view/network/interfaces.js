@@ -10,6 +10,7 @@
 'require network';
 'require firewall';
 'require tools.widgets as widgets';
+'require tools.dhcp as dhcptools';
 'require tools.network as nettools';
 
 const callNetworkDeviceStatus = rpc.declare({
@@ -194,6 +195,16 @@ function render_modal_status(node, ifc) {
 	return node;
 }
 
+/* dynamic interfaces are not in any zone of /etc/config/firewall,
+ * use the zone from ubus data if provided */
+function get_zone_by_network(ifc) {
+	return firewall.getZoneByNetwork(ifc.getName()).then(function(zone) {
+		const name = zone ? null : ifc.getZoneName();
+
+		return name ? firewall.getZone(name) : zone;
+	});
+}
+
 function render_ifacebox_status(node, ifc) {
 	const dev = iface_device(ifc);
 	/* list the configured device of PPPoE like a bridge port, e.g. for the DSL sync */
@@ -217,7 +228,7 @@ function render_ifacebox_status(node, ifc) {
 
 	dom.content(node, c);
 
-	return firewall.getZoneByNetwork(ifc.getName()).then(L.bind(function(zone) {
+	return get_zone_by_network(ifc).then(L.bind(function(zone) {
 		this.style.backgroundColor = zone ? zone.getColor() : '#EEEEEE';
 		this.title = zone ? _('Part of zone %q').format(zone.getName()) : _('No zone assigned');
 	}, node.previousElementSibling));
@@ -740,7 +751,7 @@ return view.extend({
 						proto_switch.depends('proto', p.getProtocol());
 				}
 
-				if (L.hasSystemFeature('dnsmasq') || L.hasSystemFeature('odhcpd')) {
+				if (dhcptools.hasDHCPServer()) {
 					o = s.taboption('dhcp', form.SectionValue, '_dhcp', form.TypedSection, 'dhcp');
 
 					ss = o.subsection;
@@ -776,8 +787,6 @@ return view.extend({
 										uci.set('dhcp', sid, 'interface', ifname);
 
 										if (protoval == 'static') {
-											uci.set('dhcp', sid, 'start', 2);
-											uci.set('dhcp', sid, 'limit', 254);
 											uci.set('dhcp', sid, 'leasetime', '12h');
 											uci.set('dhcp', sid, 'dhcpv4', 'server');
 										} else {
@@ -789,15 +798,7 @@ return view.extend({
 						]);
 					};
 
-					if (L.hasSystemFeature('dnsmasq')) {
-						so = ss.taboption('general', form.Value, 'instance', _('Instance'),
-							_('Dnsmasq instance to which this DHCP server is bound. If unspecified, the section is valid for all dnsmasq instances.'));
-						so.value('', _('All instances'));
-						for (const instance of uci.sections('dhcp', 'dnsmasq')) {
-							const [name, display_str] = nettools.generateDnsmasqInstanceEntry(instance);
-							so.value(name, display_str);
-						}
-
+					if (dhcptools.dnsmasqServesDHCP()) {
 						ss.taboption('general', form.Flag, 'ignore', _('Ignore interface'),
 							     _('Disable <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> for this interface (dnsmasq only).'));
 					}
@@ -824,12 +825,12 @@ return view.extend({
 							return _("Invalid DHCP lease time format. Use integer values optionally followed by s, m, h, d, or w.");
 						}
 
-						if (L.hasSystemFeature('dnsmasq')) {
+						if (dhcptools.dnsmasqServesDHCPv4()) {
 							ss.taboption('general', form.Flag, 'force', _('Force'),
 								_('Force DHCP on this network even if another server is detected (dnsmasq only).'));
 						}
 
-						if (L.hasSystemFeature('dnsmasq')) {
+						if (dhcptools.dnsmasqServesDHCP()) {
 							ss.taboption('general', form.DynamicList, 'dhcp_option', _('DHCP Options'),
 								_('Define additional DHCP options,  for example "<code>6,192.168.2.1,192.168.2.2</code>" which advertises different DNS servers to clients (dnsmasq only).'));
 
@@ -837,7 +838,7 @@ return view.extend({
 								_('As DHCP-Options; send unsolicited (dnsmasq only).'));
 						}
 
-						if (L.hasSystemFeature('odhcpd', 'dhcpv4') || L.hasSystemFeature('dnsmasq')) {
+						if (dhcptools.hasDHCPv4Server()) {
 							so = ss.taboption('ipv4', form.RichListValue, 'dhcpv4', _('DHCPv4 Service'),
 									  _('Enable or disable DHCPv4 services on this interface.'));
 							so.optional = true;
@@ -847,7 +848,7 @@ return view.extend({
 								 _('Provide DHCPv4 services on this interface.'));
 						}
 
-						if (L.hasSystemFeature('odhcpd', 'dhcpv4')) {
+						if (dhcptools.odhcpdServesDHCPv4()) {
 							so = ss.taboption('ipv4', form.Value, 'ipv6_only_preferred', _('IPv6-Only Preferred'),
 								_('Specifies how often (in seconds) clients should check whether IPv6-only mode is still preferred (see %s, odhcpd only).')
 								.format('<a href="%s" target="_blank">RFC8925</a>').format('https://www.rfc-editor.org/rfc/rfc8925'));
@@ -859,14 +860,14 @@ return view.extend({
 						so = ss.taboption('ipv4', form.Value, 'start', _('Start', 'DHCP IP range start address'), _('Lowest leased address as offset from the network address.'));
 						so.optional = true;
 						so.datatype = 'or(uinteger,ip4addr("nomask"))';
-						so.default = '2';
+						so.placeholder = _('automatic');
 
 						so = ss.taboption('ipv4', form.Value, 'limit', _('Limit'), _('Maximum number of leased addresses.'));
 						so.optional = true;
 						so.datatype = 'uinteger';
-						so.default = '254';
+						so.placeholder = _('automatic');
 
-						if (L.hasSystemFeature('dnsmasq')) {
+						if (dhcptools.dnsmasqServesDHCPv4()) {
 							so = ss.taboption('ipv4', form.Value, 'netmask', _('<abbr title="Internet Protocol Version 4">IPv4</abbr>-Netmask'),
 								_('Override the netmask sent to clients. Normally it is calculated from the subnet that is served (dnsmasq only).'));
 							so.optional = true;
@@ -884,6 +885,12 @@ return view.extend({
 						}
 					}
 
+					if (L.hasSystemFeature('odhcpd')) {
+						so = ss.taboption('general', form.Value, 'hostsdir', _('Hosts directory'),
+							_('Directory to store the hosts file (IP address to hostname mapping) of this interface in, e.g. for a separate DNS server instance. If unspecified, the global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a subdirectory of the global one is recommended (odhcpd only).'));
+						so.optional = true;
+						so.placeholder = uci.get_first('dhcp', 'odhcpd', 'hostsdir');
+					}
 
 					const has_other_master = uci.sections('dhcp', 'dhcp').filter(function(s) {
 						return (s.interface != ifc.getName() && s.master == '1');
@@ -924,6 +931,13 @@ return view.extend({
 						case 'ipip':
 						case 'gre':
 						case 'grev6':
+						case 'ipip6':
+						case 'dslite':
+						case 'map':
+						case '464xlat':
+						case '6in4':
+						case '6rd':
+						case '6to4':
 							ra_server_allowed = false;
 							break;
 						}
@@ -1558,7 +1572,8 @@ return view.extend({
 		o.modalonly = false;
 		o.textvalue = function(section_id) {
 			const net = this.section.networks.filter(function(n) { return n.getName() == section_id })[0];
-			const zone = net ? this.section.zones.filter(function(z) { return !!z.getNetworks().filter(function(n) { return n == section_id })[0] })[0] : null;
+			const zone = net ? (this.section.zones.filter(function(z) { return !!z.getNetworks().filter(function(n) { return n == section_id })[0] })[0] ||
+				this.section.zones.filter(function(z) { return z.getName() == net.getZoneName() })[0]) : null;
 
 			if (!net)
 				return;
